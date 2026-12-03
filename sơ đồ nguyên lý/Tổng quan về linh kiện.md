@@ -466,12 +466,12 @@ Mỗi con có 1 dây riêng XSHUT, tránh bật tất cả gây nhiễu, đầu 
 
 **Nhóm 4 chân Encoder (cạnh trái `U1`):** 
 
-|Chân `U1`|Tên chân|Gắn nhãn Net Label (`L`)|Ghi chú|
-|---|---|---|---|
-|**`5`**|`PA0`|**`ENC_L_A`**|Encoder Trái kênh A (`TIM2`)|
-|**`6`**|`PA1`|**`ENC_L_B`**|Encoder Trái kênh B (`TIM2`)|
-|**`11`**|`PA6`|**`ENC_R_A`**|Encoder Phải kênh A (`TIM3`)|
-|**`12`**|`PA7`|**`ENC_R_B`**|Encoder Phải kênh B (`TIM3`)|
+| Chân `U1` | Tên chân | Gắn nhãn Net Label (`L`) | Ghi chú                      |
+| --------- | -------- | ------------------------ | ---------------------------- |
+| **`5`**   | `PA0`    | **`ENC_L_A`**            | Encoder Trái kênh A (`TIM2`) |
+| **`6`**   | `PA1`    | **`ENC_L_B`**            | Encoder Trái kênh B (`TIM2`) |
+| **`11`**  | `PA6`    | **`ENC_R_A`**            | Encoder Phải kênh A (`TIM3`) |
+| **`12`**  | `PA7`    | **`ENC_R_B`**            | Encoder Phải kênh B (`TIM3`) |
 
 **Nhóm 7 chân điều khiển `TB6612FNG` (cạnh phải `U1`):**
 
@@ -536,3 +536,8 @@ Mỗi con có 1 dây riêng XSHUT, tránh bật tất cả gây nhiễu, đầu 
 ### **Điều kiện hoàn thành toàn bộ Lộ trình 6 Chặng**
 
 Lưu xong (`Ctrl + S`), bạn nhắn **`"check"`** — mình sẽ kiểm tra chéo **từng chân một của toàn bộ 40 chân STM32 + tất cả 6 khối mạch** và hướng dẫn bạn chốt **ERC = 0 lỗi** để hoàn tất trọn vẹn Sơ đồ nguyên lý xe Micromouse STM32 Half-Size!
+
+![](zAnh/file-20261203083538275.png)
+VBAT_SW nối thẳng với đầu ra SW3 của pin lipo 2S, đầu ra 7.4V đảm bảo cung cấp đủ điện cho TB6612FNG, trên đó mắc song song tụ hóa 330uF và tụ gốm 100nF
+![](zAnh/file-20261203085118471.png)
+Đầu +3v3 nối với đầu ra +3V3 của stm32 để nhận logic từ stm32 và STBY từ stm32

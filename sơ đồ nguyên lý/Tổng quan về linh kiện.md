@@ -540,4 +540,5 @@ Lưu xong (`Ctrl + S`), bạn nhắn **`"check"`** — mình sẽ kiểm tra ch�
 ![](zAnh/file-20261203083538275.png)
 VBAT_SW nối thẳng với đầu ra SW3 của pin lipo 2S, đầu ra 7.4V đảm bảo cung cấp đủ điện cho TB6612FNG, trên đó mắc song song tụ hóa 330uF và tụ gốm 100nF
 ![](zAnh/file-20261203085118471.png)
-Đầu +3v3 nối với đầu ra +3V3 của stm32 để nhận logic từ stm32 và STBY từ stm32
+Đầu +3v3 nối với đầu ra +3V3 của stm32 để nhận logic từ stm32 và STBY từ 
+

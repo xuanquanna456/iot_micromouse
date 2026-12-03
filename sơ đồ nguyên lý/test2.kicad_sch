@@ -826,166 +826,122 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Micromouse_Modules:HC-05_Bluetooth_4P"
+		(symbol "Micromouse_Modules:HC-05_ZS040_6P"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "U"
-				(at -7.62 7.62 0)
-				(show_name no)
-				(do_not_autoplace no)
+				(at -7.62 10.16 0)
 				(effects
-					(font
-						(size 1.27 1.27)
-					)
+					(font (size 1.27 1.27))
 					(justify left)
 				)
 			)
-			(property "Value" "HC-05_Bluetooth_4P"
-				(at -7.62 -8.25 0)
-				(show_name no)
-				(do_not_autoplace no)
+			(property "Value" "HC-05_ZS040_6P"
+				(at -7.62 -10.80 0)
 				(effects
-					(font
-						(size 1.27 1.27)
-					)
+					(font (size 1.27 1.27))
 					(justify left)
 				)
 			)
-			(property "Footprint" "Micromouse_Modules:HC-05_Bluetooth_4P"
-				(at 0 -10.79 0)
-				(show_name no)
-				(do_not_autoplace no)
+			(property "Footprint" "Micromouse_Modules:HC-05_ZS040_6P"
+				(at 0 -13.34 0)
+				(effects
+					(font (size 1.27 1.27))
+				)
 				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
 			)
 			(property "Datasheet" "~"
-				(at 0 -13.33 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
+				(at 0 -15.88 0)
 				(effects
-					(font
-						(size 1.27 1.27)
-					)
+					(font (size 1.27 1.27))
 				)
-			)
-			(property "Description" "HC-05 Bluetooth SPP Module 4-pin Female Header Socket (VCC, GND, TXD, RXD - remove for competition)"
-				(at 0 -15.87 0)
-				(show_name no)
-				(do_not_autoplace no)
 				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
 			)
-			(property "ki_keywords" "HC-05 Bluetooth UART SPP 4P"
+			(property "Description" "HC-05 ZS-040 Bluetooth SPP Module 6-pin Vertical Female Header Socket (EN, VCC, GND, TXD, RXD, STATE - unplug for competition)"
+				(at 0 -18.42 0)
+				(effects
+					(font (size 1.27 1.27))
+				)
+				(hide yes)
+			)
+			(property "ki_keywords" "HC-05 ZS-040 ZS040 Bluetooth UART SPP 6P"
 				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
 				(effects
-					(font
-						(size 1.27 1.27)
-					)
+					(font (size 1.27 1.27))
 				)
+				(hide yes)
 			)
-			(symbol "HC-05_Bluetooth_4P_0_1"
+			(symbol "HC-05_ZS040_6P_0_1"
 				(rectangle
-					(start -7.62 -6.35)
-					(end 7.62 6.35)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
+					(start -7.62 -8.89)
+					(end 7.62 8.89)
+					(stroke (width 0.254) (type default))
+					(fill (type background))
 				)
 			)
-			(symbol "HC-05_Bluetooth_4P_1_1"
+			(symbol "HC-05_ZS040_6P_1_1"
+				(pin input line
+					(at -10.16 6.35 0)
+					(length 2.54)
+					(name "EN"
+						(effects (font (size 1.27 1.27)))
+					)
+					(number "1"
+						(effects (font (size 1.27 1.27)))
+					)
+				)
 				(pin power_in line
 					(at -10.16 3.81 0)
 					(length 2.54)
 					(name "VCC_5V"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
+						(effects (font (size 1.27 1.27)))
 					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
+					(number "2"
+						(effects (font (size 1.27 1.27)))
 					)
 				)
 				(pin power_in line
 					(at -10.16 1.27 0)
 					(length 2.54)
 					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
+						(effects (font (size 1.27 1.27)))
 					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
+					(number "3"
+						(effects (font (size 1.27 1.27)))
 					)
 				)
 				(pin output line
 					(at -10.16 -1.27 0)
 					(length 2.54)
 					(name "TXD"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
+						(effects (font (size 1.27 1.27)))
 					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
+					(number "4"
+						(effects (font (size 1.27 1.27)))
 					)
 				)
 				(pin input line
 					(at -10.16 -3.81 0)
 					(length 2.54)
 					(name "RXD"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
+						(effects (font (size 1.27 1.27)))
 					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
+					(number "5"
+						(effects (font (size 1.27 1.27)))
+					)
+				)
+				(pin output line
+					(at -10.16 -6.35 0)
+					(length 2.54)
+					(name "STATE"
+						(effects (font (size 1.27 1.27)))
+					)
+					(number "6"
+						(effects (font (size 1.27 1.27)))
 					)
 				)
 			)
-			(embedded_fonts no)
 		)
 		(symbol "Micromouse_Modules:IMU_MPU6050_GY521_Module"
 			(exclude_from_sim no)
@@ -4829,7 +4785,7 @@
 	)
 	(wire
 		(pts
-			(xy 168.91 67.31) (xy 172.72 67.31)
+			(xy 168.91 67.31) (xy 175.26 67.31)
 		)
 		(stroke
 			(width 0)
@@ -6614,7 +6570,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Micromouse_Modules:HC-05_Bluetooth_4P")
+		(lib_id "Micromouse_Modules:HC-05_ZS040_6P")
 		(at 64.77 96.52 0)
 		(unit 1)
 		(body_style 1)
@@ -6636,7 +6592,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "HC-05_Bluetooth_4P"
+		(property "Value" "HC-05_ZS040_6P"
 			(at 73.66 97.7899 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6647,7 +6603,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Micromouse_Modules:HC-05_Bluetooth_4P"
+		(property "Footprint" "Micromouse_Modules:HC-05_ZS040_6P"
 			(at 64.77 107.31 0)
 			(hide yes)
 			(show_name no)
@@ -6669,7 +6625,7 @@
 				)
 			)
 		)
-		(property "Description" "HC-05 Bluetooth SPP Module 4-pin Female Header Socket (VCC, GND, TXD, RXD - remove for competition)"
+		(property "Description" "HC-05 ZS-040 Bluetooth SPP Module 6-pin Vertical Female Header Socket (EN, VCC, GND, TXD, RXD, STATE - unplug for competition)"
 			(at 64.77 112.39 0)
 			(hide yes)
 			(show_name no)
@@ -6691,6 +6647,12 @@
 		)
 		(pin "2"
 			(uuid "eea82e62-2bf4-4aaf-a23d-8270a78f9570")
+		)
+		(pin "5"
+			(uuid "f7c22b67-1874-4b84-aea1-7f6a5762b15c")
+		)
+		(pin "6"
+			(uuid "0bd24b1a-91b1-4db6-9453-1f3957a50a82")
 		)
 		(instances
 			(project "test2"
@@ -10088,7 +10050,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 172.72 67.31 0)
+		(at 175.26 67.31 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10099,7 +10061,7 @@
 		(fields_autoplaced yes)
 		(uuid "c35e91c0-342f-4f2a-bfc8-60fb1d57e801")
 		(property "Reference" "#PWR06"
-			(at 172.72 71.12 0)
+			(at 175.26 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10110,7 +10072,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 172.72 62.23 0)
+			(at 175.26 62.23 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10120,7 +10082,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 172.72 67.31 0)
+			(at 175.26 67.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10131,7 +10093,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 172.72 67.31 0)
+			(at 175.26 67.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10142,7 +10104,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 172.72 67.31 0)
+			(at 175.26 67.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11611,6 +11573,14 @@
 				)
 			)
 		)
+	)
+	(no_connect
+		(at 54.61 90.17)
+		(uuid "51219bdb-a5f8-47d9-9a09-55c1a92b9b9a")
+	)
+	(no_connect
+		(at 54.61 102.87)
+		(uuid "951365e4-f94c-4c61-b905-48d852e1f020")
 	)
 	(sheet_instances
 		(path "/"

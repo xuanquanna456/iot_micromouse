@@ -6,7 +6,7 @@ So với bản nháp cũ nhiều đồ phụ, danh sách linh kiện cốt lõi 
 | STT | Linh kiện trên mạch                                                                                                                   | SL  | Tên Symbol trong KiCad 10                                                                              | Vai trò ngắn gọn                                                         |
 | --- | ------------------------------------------------------------------------------------------------------------------------------------- | --- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
 | 1   | **STM32F103C8T6 (Blue Pill)**                                                                                                         | 1   | `Micromouse_Modules:STM32F103C8T6_BluePill`                                                            | Bộ não trung tâm (đọc cảm biến, chạy PID + Flood Fill)                   |
-| 2   | **Module Bluetooth HC-05** _(rào cái 4P rút rời khi thi)_                                                                             | 1   | `Micromouse_Modules:HC-05_Bluetooth_4P`                                                                | Gửi log debug PID về laptop (rút ra khi vào sân thi)                     |
+| 2   | **Module Bluetooth HC-05** _(rào cái 6P ZS-040 rút rời khi thi)_                                                                      | 1   | `Micromouse_Modules:HC-05_ZS040_6P`                                                                | Gửi log debug PID về laptop (rút ra khi vào sân thi)                     |
 | 3   | **Pin K969 2S 7.4V → Jack `JST-PH 2.0` (2P)**                                                                                         | 1   | `Micromouse_Modules:LiPo_2S_7V4_JST_PH` _(hoặc `Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical`)_ | Cổng cấp nguồn pin 2S (`7.4V`, đầy `8.4V`)                               |
 | 4   | **Công tắc nguồn chính `MTS-102` (≥ 3A)**                                                                                             | 1   | `Micromouse_Modules:Switch_Toggle_MTS102_SPDT`                                                         | Ngắt/mở điện toàn xe an toàn (thay cho công tắc nhỏ `SS12D00`)           |
 | 5   | **Mạch hạ áp Buck `MP1584EN`**                                                                                                        | 1   | `Micromouse_Modules:Buck_MP1584EN_Module`                                                              | Hạ áp pin `7.4–8.4V` xuống đúng **`5.00V`** nuôi STM32                   |
@@ -19,7 +19,7 @@ So với bản nháp cũ nhiều đồ phụ, danh sách linh kiện cốt lõi 
 > **Các món đã rút gọn/để tùy chọn (chưa cần vẽ để mạch thật gọn):**
 > 
 > - **Mạch nạp `ST-Link V2`:** Là thiết bị cắm ngoài vào 4 chân SWD có sẵn ở đuôi bo Blue Pill → không cần hàn chết lên PCB.
-> - **OLED 0.96", Còi chíp, Công tắc phụ `SS12D00`, Cầu chia áp đo pin (`20k + 10k`), Header USB-TTL riêng:** Đã rút gọn khỏi BOM chính Mục 3.1 & Mục 10 _(chính rào 4P của `HC-05` khi rút `HC-05` ra là cắm dây USB-TTL vào được luôn; sau này xong 6 chặng nếu bạn muốn bổ sung thêm món nào thì chèn thêm rất dễ)_.
+> - **OLED 0.96", Còi chíp, Công tắc phụ `SS12D00`, Cầu chia áp đo pin (`20k + 10k`), Header USB-TTL riêng:** Đã rút gọn khỏi BOM chính Mục 3.1 & Mục 10 _(chính 4 chân giữa của rào 6P `HC-05 ZS-040` khi rút `HC-05` ra là cắm dây USB-TTL vào được luôn; sau này xong 6 chặng nếu bạn muốn bổ sung thêm món nào thì chèn thêm rất dễ)_.
 
 ---
 
@@ -30,7 +30,7 @@ Ta sẽ đi đúng **6 chặng** khớp 1-1 với Mục 10 trong Docs (từ đơ
 |Chặng|Tên khối mạch|Linh kiện sẽ học & mắc|Bạn sẽ hiểu được gì sau chặng này|
 |---|---|---|---|
 |**1**|**Bộ não trung tâm & Cổng nạp**|`STM32F103C8T6_BluePill` + hiểu `ST-Link V2`|Cách STM32 nhận `5V` → tự tạo `3.3V`, phân biệt chân nguồn / chân tín hiệu / chân **cấm dùng**|
-|**2**|**Debug & Tương tác cơ bản**|`HC-05_Bluetooth_4P` + 2 Nút nhấn (`Mode`, `Start`) + LED & Trở|Nguyên lý truyền tin `UART` (nối chéo `TX ↔ RX`), nguyên lý `INPUT_PULLUP` của nút nhấn, trở hạn dòng cho LED|
+|**2**|**Debug & Tương tác cơ bản**|`HC-05_ZS040_6P` + 2 Nút nhấn (`Mode`, `Start`) + LED & Trở|Nguyên lý truyền tin `UART` (nối chéo `TX ↔ RX`), nguyên lý `INPUT_PULLUP` của nút nhấn, trở hạn dòng cho LED|
 |**3**|**Khối Nguồn Pin 2S**|Jack `JST-PH 2.0` + Công tắc `MTS-102` + Buck `MP1584EN` + Tụ `330µF` & `100nF` + LED báo nguồn|Cách dòng điện đi từ pin `7.4V` qua công tắc → Buck `5V`, vai trò của tụ hóa vs tụ gốm, cách đánh nhãn `VBAT_SW`|
 |**4**|**Cảm biến góc quay & Bus I2C**|`IMU_MPU6050_GY521` + 2 Điện trở kéo lên|Nguyên lý **Bus I2C** mắc song song (`PB6 = SCL`, `PB7 = SDA`), tại sao cần điện trở kéo lên (`Pull-up`)|
 |**5**|**Mảng 4 mắt Laser dò tường**|4× `VL53L0X_Module`|Cách 4 cảm biến dùng chung 2 dây I2C mà không "nói đè nhau" nhờ 4 chân `XSHUT` (`PA4, PA5, PB0, PB1`)|
@@ -91,6 +91,7 @@ Nối nguồn +3V3 (đầu ra chân `18`) và 2 chân `GND` (`19`, `20`) ở đ�
 ![](<zAnh/file-20261202221737415.png>)
 Toàn cảnh `U1` sau khi chuẩn hóa 40 chân (dấu `X` là các chân không sử dụng):
 ![](<zAnh/file-20261202221737423.png>)
+Chân **`38 (5V)`** chỉ **nhận `5V` đi vào** từ mạch hạ áp Buck `U3`, đưa qua con chip ổn áp (LDO) gắn sẵn trên bo Blue Pill để hạ xuống **`3.3V`** nuôi vi điều khiển STM32 và **phát `3.3V` ra** ở chân `18 (3V3)` và `40 (3V3)`.
 -> Chặng 2
 # **MỞ KHÓA CHẶNG 2: Debug & Tương tác cơ bản (`HC-05` + 2 Nút nhấn + LED trạng thái)**
 
@@ -105,7 +106,7 @@ Toàn cảnh `U1` sau khi chuẩn hóa 40 chân (dấu `X` là các chân không
 
 |Linh kiện|Symbol KiCad 10|Nó làm gì (dễ hiểu)|Nguyên lý mắc bắt buộc phải nhớ|
 |---|---|---|---|
-|**Bluetooth `HC-05`** _(hàn rào cái 4P rút rời)_|`Micromouse_Modules:HC-05_Bluetooth_4P`|Truyền/nhận dữ liệu không dây qua chuẩn **UART** về laptop lúc tập PID. **Vào sân thi rút ra khỏi rào cắm** là đúng luật 100%.|**Nguyên tắc nối chéo "Miệng ↔ Tai":**  <br>- Chân **`TX`** (_Transmit_ = Miệng nói) của bên này phải nối vào **`RX`** (_Receive_ = Tai nghe) của bên kia.  <br>- `VCC_5V` nối **`+5V`** (bo HC-05 tự hạ áp nội xuống `3.3V` cho chip bên trong, nên dây `TXD/RXD` của nó xuất mức `3.3V` — nối thẳng vào STM32 an toàn!).|
+|**Bluetooth `HC-05`** _(hàn rào cái 6P đứng rút rời — bản `ZS-040`)_|`Micromouse_Modules:HC-05_ZS040_6P`|Truyền/nhận dữ liệu không dây qua chuẩn **UART** về laptop lúc tập PID. **Vào sân thi rút ra khỏi rào cắm** là đúng luật 100%.|**Nguyên tắc nối chéo "Miệng ↔ Tai":**  <br>- Chân **`TX`** (_Transmit_ = Miệng nói) của bên này phải nối vào **`RX`** (_Receive_ = Tai nghe) của bên kia.  <br>- `VCC_5V` nối **`+5V`** (bo HC-05 tự hạ áp nội xuống `3.3V` cho chip bên trong, nên dây `TXD/RXD` của nó xuất mức `3.3V` — nối thẳng vào STM32 an toàn!).|
 |**2× Nút nhấn `6×6mm`** (`Mode`, `Start`)|`Switch:SW_Push`|Nhấn tay để đổi chế độ (_Search / Speed / Calib_) hoặc bắt đầu chạy.|**Nguyên tắc `INPUT_PULLUP` nội:**  <br>- 1 chân nối vào chân STM32, chân kia nối **`GND`**.  <br>- Trong code ta bật điện trở kéo lên nội của STM32: bình thường chưa bấm = `3.3V (HIGH)`; lúc bấm tay = nối tụt xuống `GND (LOW)` → **không cần thêm điện trở ngoài!**|
 |**1× LED báo trạng thái**|`Device:LED`|Chớp/sáng báo trạng thái xe (ví dụ: nháy chậm = chờ bấm Start, sáng đứng = đang chạy Speed Run).|**Có phân cực (`+` / `-`):** Đáy tam giác là cực dương **Anode (`+`)**, đầu mũi tên có vạch ngang là cực âm **Cathode (`-`)**. Dòng điện chỉ chảy xuôi theo chiều mũi tên tam giác từ `+` → `-`.|
 |**1× Điện trở hạn dòng `1kΩ`**|`Device:R`|"Đoạn ống nước thu hẹp" hãm dòng điện lại để không làm cháy LED và không làm quá tải chân STM32.|Mắc **nối tiếp** giữa chân STM32 và cực dương LED (`+`). Theo định luật Ohm: $I = \frac{3.3\text{V} - 2.0\text{V}}{1000\,\Omega} \approx 1.3\text{ mA}$ — đủ sáng rõ, siêu bền cho STM32.|
@@ -134,12 +135,14 @@ _(Mỗi chân kéo 1 đoạn dây xanh ngắn bằng phím `W` rồi đặt nhã
 
 #### Bước 2: Mắc khối Bluetooth **`HC-05`** (đặt sang một góc trống bên phải `U1`)
 
-1. Bấm **`A`** → chọn `Micromouse_Modules:HC-05_Bluetooth_4P`.
-2. Nối đủ 4 chân:
-    - Chân **`1 (VCC_5V)`** → **`+5V`** (phím `P`)
-    - Chân **`2 (GND)`** → **`GND`** (phím `P`)
-    - Chân **`3 (TXD)`** → nhãn **`MCU_RX`** _(nhớ: TX của HC-05 nối vào RX của MCU!)_
-    - Chân **`4 (RXD)`** → nhãn **`MCU_TX`** _(RX của HC-05 nối vào TX của MCU!)_
+1. Bấm **`A`** → chọn `Micromouse_Modules:HC-05_ZS040_6P`.
+2. Nối đủ 6 chân (4 chân giữa dùng chính + chấm `X` vào 2 chân ngoài cùng):
+    - Chân **`1 (EN)`** → chấm dấu **`X`** No-Connect (phím `Q`)
+    - Chân **`2 (VCC_5V)`** → **`+5V`** (phím `P`)
+    - Chân **`3 (GND)`** → **`GND`** (phím `P`)
+    - Chân **`4 (TXD)`** → nhãn **`MCU_RX`** _(nhớ: TX của HC-05 nối vào RX của MCU!)_
+    - Chân **`5 (RXD)`** → nhãn **`MCU_TX`** _(RX của HC-05 nối vào TX của MCU!)_
+    - Chân **`6 (STATE)`** → chấm dấu **`X`** No-Connect (phím `Q`)
 
 #### Bước 3: Mắc **2 Nút nhấn** (`Mode` và `Start`)
 
@@ -176,8 +179,8 @@ Sau khi vẽ xong và bấm **`Ctrl + S`**, bạn nhắn **`"check"`** (hoặc h
 - **`RX` / `RXD`** (_Receive_): Chân **THU** dữ liệu — tưởng tượng như **"cái tai"** dùng để nghe vào.
 ### **2. Tại sao phải nối chéo (`TX ↔ RX`)?**
 Để 2 thiết bị nói chuyện được với nhau thì **miệng bên này phải nói vào tai bên kia**:
-- **`HC-05` Chân 3 (`TXD`) → `MCU_RX` (`PA10`):** Khi `HC-05` nhận lệnh từ laptop và **nói ra** ở chân `TXD`, thì `STM32` phải dùng chân **nghe** (`RX` = `PA10`) để nhận.
-- **`STM32` `MCU_TX` (`PA9`) → `HC-05` Chân 4 (`RXD`):** Khi `STM32` **gửi** số liệu PID ra ở chân `TX` (`PA9`), thì `HC-05` phải dùng chân **nghe** (`RXD`) để nhận rồi bắn Bluetooth về laptop.
+- **`HC-05` Chân 4 (`TXD`) → `MCU_RX` (`PA10`):** Khi `HC-05` nhận lệnh từ laptop và **nói ra** ở chân `TXD`, thì `STM32` phải dùng chân **nghe** (`RX` = `PA10`) để nhận.
+- **`STM32` `MCU_TX` (`PA9`) → `HC-05` Chân 5 (`RXD`):** Khi `STM32` **gửi** số liệu PID ra ở chân `TX` (`PA9`), thì `HC-05` phải dùng chân **nghe** (`RXD`) để nhận rồi bắn Bluetooth về laptop.
 ### **3. Nếu nối thẳng (`TX ↔ TX`, `RX ↔ RX`) thì sao?**
 - Không bị cháy mạch, nhưng giống như **hai người úp miệng vào nhau cùng nói và úp tai vào nhau cùng nghe** → màn hình Serial Monitor / Teleplot sẽ **im lìm, không nhận được dữ liệu nào**.
 > **Mẹo nhớ khi đặt tên nhãn:** Nhãn `MCU_TX` và `MCU_RX` được đặt theo **vai trò của STM32** (_MCU phát_ và _MCU thu_). Vì vậy sang bên `HC-05` bạn cứ ghép ngược chữ `T` với `R`: `TXD → MCU_RX`, `RXD → MCU_TX`.
@@ -256,7 +259,7 @@ text
 	    - Bấm phím **`L`** gắn nhãn **`VBAT_SW`** lên đoạn dây nối giữa `2 (COM)` và `1 (IN+)` _(để dành Chặng 6 lấy nguồn 7.4V cho động cơ!)_.
     - Chân **`2 (IN-)`** và chân **`4 (OUT-)`** của Buck `MP1584EN` → nối **`GND`** (phím `P`).
 3. **Nối tầng đầu ra `+5V` (sau Buck):**
-    - Từ chân **`3 (OUT+)`** của Buck `MP1584EN` → kéo 1 đường dây xanh đi sang phải rồi gắn ký hiệu **`+5V`** (phím `P`). _(Nhờ ký hiệu `+5V`, nó tự động cấp điện tới chân `38 (5V)` của STM32 và chân `1` của HC-05!)_
+    - Từ chân **`3 (OUT+)`** của Buck `MP1584EN` → kéo 1 đường dây xanh đi sang phải rồi gắn ký hiệu **`+5V`** (phím `P`). _(Nhờ ký hiệu `+5V`, nó tự động cấp điện tới chân `38 (5V)` của STM32 và chân `2 (VCC_5V)` của HC-05 ZS-040!)_
 4. **Mắc song song 2 tụ lọc và 1 nhánh LED báo nguồn trên đường `+5V` đó:**
     - Lấy **`Device:C_Polarized`** → đổi giá trị thành **`330uF`** → chân **`+` (chân 1)** nối lên dây **`+5V`**, chân **`-` (chân 2)** nối **`GND`**.
     - Lấy **`Device:C`** → đổi giá trị thành **`100nF`** → 1 chân nối dây **`+5V`**, chân kia nối **`GND`**.
@@ -359,7 +362,7 @@ Vẽ xong và bấm **`Ctrl + S`**, bạn nhắn **`"check"`** (hoặc hỏi nga
 ![](<zAnh/file-20261202221737504.png>)
 Gắn nhãn SCL và SDA ở stm32 sẽ nối nó với nhãn ở IMU và 2 điện trở R3 R4(4.7k)
 Đầu +3V3 của stm32 nối với đầu +3V3 ở điện trở, tạo thành 2 mạch song song như thế này:
-![](<zAnh/file-20261202221737511.png>) Đây là ví dụ
+![](<zAnh/file-20261202221737511.png>) **Đây là ví dụ**
 Điện trở trong hành lang SCL và SDA đã được 2 điện trở R3 R4 kéo lên 4.7k để nối với cảm biến laser 
 # **MỞ KHÓA CHẶNG 5: Mảng cảm biến tường — 4× Laser `VL53L0X` & Cơ chế `XSHUT`**
 

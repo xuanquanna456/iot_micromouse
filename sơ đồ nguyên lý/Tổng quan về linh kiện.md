@@ -48,15 +48,15 @@ Ta sẽ đi đúng **6 chặng** khớp 1-1 với Mục 10 trong Docs (từ đơ
 
 |Nhóm trên Blue Pill|Chân cụ thể trên Symbol `STM32F103C8T6_BluePill`|Công dụng & Nguyên lý dễ hiểu|
 |---|---|---|
-|**Cấp nguồn vào (`+5V`)**|Chân **`20 (5V)`**|Nguồn **`5.00V`** từ mạch hạ áp Buck (Chặng 3) đi vào đây. Trên bo Blue Pill có sẵn một chip ổn áp nhỏ (LDO) tự hạ `5V` xuống **`3.3V`** để nuôi chip STM32.|
-|**Nguồn ra (`+3V3`)**|Chân **`18 (3V3)`** và **`38 (3V3)`**|Đầu ra **`3.3V`** ổn định từ bo Blue Pill — ta sẽ lấy đường `+3V3` này đi nuôi IMU, 4 con Laser VL53L0X, phần logic của TB6612FNG và mắt đọc Encoder.|
-|**Đất chung (`GND`)**|Chân **`19 (GND)`**, **`39 (GND)`**, **`40 (GND)`**|Mốc **`0V`** chung của cả mạch (như ống thoát nước chung — mọi linh kiện trên xe **bắt buộc** phải nối chung `GND` thì mới "hiểu" được tín hiệu của nhau).|
+|**Cấp nguồn vào (`+5V`)**|Chân **`38 (5V)`**|Nguồn **`5.00V`** từ mạch hạ áp Buck (Chặng 3) đi vào đây. Trên bo Blue Pill có sẵn một chip ổn áp nhỏ (LDO) tự hạ `5V` xuống **`3.3V`** để nuôi chip STM32.|
+|**Nguồn ra (`+3V3`)**|Chân **`18 (3V3)`** và **`40 (3V3)`**|Đầu ra **`3.3V`** ổn định từ bo Blue Pill — ta sẽ lấy đường `+3V3` này đi nuôi IMU, 4 con Laser VL53L0X, phần logic của TB6612FNG và mắt đọc Encoder.|
+|**Đất chung (`GND`)**|Chân **`19 (GND)`**, **`20 (GND)`**, **`39 (GND)`**|Mốc **`0V`** chung của cả mạch (như ống thoát nước chung — mọi linh kiện trên xe **bắt buộc** phải nối chung `GND` thì mới "hiểu" được tín hiệu của nhau).|
 |**Cổng nạp `SWD` (trên đuôi bo thật)**|4 chân bẻ ngang ở đuôi bo: `3V3`, `SWDIO`, `SWCLK`, `GND` _(không nằm trong 40 chân 2 bên)_|Khác với ESP32 cắm USB là nạp được, STM32 Blue Pill nạp code qua mạch **`ST-Link V2`** cắm trực tiếp vào 4 chân này ở đuôi bo.|
-|**Các chân CẤM / NÊN TRÁNH**|`1 (VBAT)`, `2 (PC13)`, `3–4 (PC14–15)`, `17 (NRST)`, `26–28 (PB4, PB3, PA15)`, `29–30 (PA12, PA11)`|- `PA13/PA14`: dùng cho nạp code SWD.  <br>- `PB3, PB4, PA15`: mặc định dính cổng debug JTAG, mới dùng rất dễ lỗi.  <br>- `PC13`: dính đèn LED xanh có sẵn trên bo; `PC14/15`: dính thạch anh đồng hồ.  <br>- `PA11/12`: dính cổng USB; `NRST`: nút reset; `VBAT`: nuôi đồng hồ RTC.|
+|**Các chân CẤM / NÊN TRÁNH**|`1 (VBAT)`, `2 (PC13)`, `3–4 (PC14–15)`, `17 (NRST)`, `28–29 (PA11, PA12)`, `30–32 (PA15, PB3, PB4)`|- `PA13/PA14`: dùng cho nạp code SWD.  <br>- `PB3, PB4, PA15`: mặc định dính cổng debug JTAG, mới dùng rất dễ lỗi.  <br>- `PC13`: dính đèn LED xanh có sẵn trên bo; `PC14/15`: dính thạch anh đồng hồ.  <br>- `PA11/12`: dính cổng USB; `NRST`: nút reset; `VBAT`: nuôi đồng hồ RTC.|
 
 ### **3. Điều gì xảy ra nếu mắc sai ở Chặng 1?**
 
-- **Cắm thẳng pin `7.4V` vào chân `5V` hoặc `3V3`:** Cháy chip ổn áp LDO và chết luôn chip STM32 ngay lập tức! (Chỉ được đưa đúng **`+5V`** vào chân `20 (5V)`).
+- **Cắm thẳng pin `7.4V` vào chân `5V` hoặc `3V3`:** Cháy chip ổn áp LDO và chết luôn chip STM32 ngay lập tức! (Chỉ được đưa đúng **`+5V`** vào chân `38 (5V)`).
 - **Quên nối 1 trong 3 chân `GND` hoặc quên nối chung `GND` giữa các khối:** Mạch chập chờn, cảm biến đọc toàn số rác hoặc không giao tiếp được.
 - **Lấy nhầm chân `PB3/PB4/PA15` làm chân cảm biến:** Code chạy lúc được lúc không vì mặc định STM32 giữ các chân này cho JTAG.
 
@@ -69,13 +69,13 @@ Bạn tạo **1 project KiCad mới** dành riêng cho xe thật (ví dụ lưu 
 1. **Đặt Bộ não `U1`:**
     - Bấm phím **`A`** → gõ `STM32F103C8T6_BluePill` (trong thư viện **`Micromouse_Modules`**) → đặt vào **chính giữa trang giấy**.
 2. **Nối 3 đường nguồn cho `U1`:** _(Bấm phím **`P`** để lấy Power Symbol, phím **`W`** để kéo dây xanh ngắn khoảng 2–3 ô lưới rồi nối vào đầu chân)_
-    - Chân **`20 (5V)`** → nối ký hiệu **`+5V`**
-    - Chân **`18 (3V3)`** và **`38 (3V3)`** → nối ký hiệu **`+3V3`**
-    - Chân **`19 (GND)`**, **`39 (GND)`**, **`40 (GND)`** → nối ký hiệu **`GND`**
+    - Chân **`38 (5V)`** → nối ký hiệu **`+5V`**
+    - Chân **`18 (3V3)`** và **`40 (3V3)`** → nối ký hiệu **`+3V3`**
+    - Chân **`19 (GND)`**, **`20 (GND)`**, **`39 (GND)`** → nối ký hiệu **`GND`**
 3. **Đánh dấu "bỏ trống có chủ đích" vào các chân CẤM/TRÁNH:**
     - Bấm phím **`Q`** (dấu **`X`** No-Connect) → chấm vào đầu các chân không dùng tới:
         - Cạnh trái `U1`: **`1 (VBAT)`**, **`2 (PC13)`**, **`3 (PC14)`**, **`4 (PC15)`**, **`17 (NRST)`**
-        - Cạnh phải `U1`: **`26 (PB4)`**, **`27 (PB3)`**, **`28 (PA15)`**, **`29 (PA12)`**, **`30 (PA11)`**
+        - Cạnh phải `U1`: **`28 (PA11)`**, **`29 (PA12)`**, **`30 (PA15)`**, **`31 (PB3)`**, **`32 (PB4)`**
     - _(Những chân còn lại như `PA0..PA10`, `PB0..PB1`, `PB5..PB15` cứ để trống đó — ta sẽ lần lượt nối ở Chặng 2 → Chặng 6!)_
 4. **Lưu bài:** Bấm **`Ctrl + S`**.
 
@@ -85,11 +85,11 @@ Bạn tạo **1 project KiCad mới** dành riêng cho xe thật (ví dụ lưu 
 
 Sau khi vẽ xong và bấm **`Ctrl + S`**, bạn nhắn lại cho mình (kèm tên thư mục/file mới nếu tạo ngoài `micromouse_stm32`, hoặc hỏi ngay nếu thấy chỗ nào chưa hiểu về các chân nguồn/SWD). Mình sẽ **kiểm tra file Schematic giúp bạn**, xác nhận chuẩn 100% rồi ta mới mở khóa sang **Chặng 2 (Bluetooth `HC-05` + Nút nhấn + LED)**!
 
-Nối nguồn 5V(Đầu vào)
-![](<zAnh/file-20261202221737407.png>)
-Nối nguồn +3V3(Đầu ra)
+Nối nguồn +5V (đầu vào chân `38`) cùng chân `39 (GND)` và `40 (3V3)` ở đỉnh cạnh phải:
+![](zAnh/file-20261203192124905.png)
+Nối nguồn +3V3 (đầu ra chân `18`) và 2 chân `GND` (`19`, `20`) ở đáy cạnh trái:
 ![](<zAnh/file-20261202221737415.png>)
-Dấu X là không sử dụng
+Toàn cảnh `U1` sau khi chuẩn hóa 40 chân (dấu `X` là các chân không sử dụng):
 ![](<zAnh/file-20261202221737423.png>)
 -> Chặng 2
 # **MỞ KHÓA CHẶNG 2: Debug & Tương tác cơ bản (`HC-05` + 2 Nút nhấn + LED trạng thái)**
@@ -108,7 +108,7 @@ Dấu X là không sử dụng
 |**Bluetooth `HC-05`** _(hàn rào cái 4P rút rời)_|`Micromouse_Modules:HC-05_Bluetooth_4P`|Truyền/nhận dữ liệu không dây qua chuẩn **UART** về laptop lúc tập PID. **Vào sân thi rút ra khỏi rào cắm** là đúng luật 100%.|**Nguyên tắc nối chéo "Miệng ↔ Tai":**  <br>- Chân **`TX`** (_Transmit_ = Miệng nói) của bên này phải nối vào **`RX`** (_Receive_ = Tai nghe) của bên kia.  <br>- `VCC_5V` nối **`+5V`** (bo HC-05 tự hạ áp nội xuống `3.3V` cho chip bên trong, nên dây `TXD/RXD` của nó xuất mức `3.3V` — nối thẳng vào STM32 an toàn!).|
 |**2× Nút nhấn `6×6mm`** (`Mode`, `Start`)|`Switch:SW_Push`|Nhấn tay để đổi chế độ (_Search / Speed / Calib_) hoặc bắt đầu chạy.|**Nguyên tắc `INPUT_PULLUP` nội:**  <br>- 1 chân nối vào chân STM32, chân kia nối **`GND`**.  <br>- Trong code ta bật điện trở kéo lên nội của STM32: bình thường chưa bấm = `3.3V (HIGH)`; lúc bấm tay = nối tụt xuống `GND (LOW)` → **không cần thêm điện trở ngoài!**|
 |**1× LED báo trạng thái**|`Device:LED`|Chớp/sáng báo trạng thái xe (ví dụ: nháy chậm = chờ bấm Start, sáng đứng = đang chạy Speed Run).|**Có phân cực (`+` / `-`):** Đáy tam giác là cực dương **Anode (`+`)**, đầu mũi tên có vạch ngang là cực âm **Cathode (`-`)**. Dòng điện chỉ chảy xuôi theo chiều mũi tên tam giác từ `+` → `-`.|
-|**1× Điện trở hạn dòng `1kΩ`**|`Device:R`|"Đoạn ống nước thu hẹp" hãm dòng điện lại để không làm cháy LED và không làm quá tải chân STM32.|Mắc **nối tiếp** giữa chân STM32 và cực dương LED (`+`). Theo định luật Ohm: I=3.3V−2.0V1000 Ω≈1.3 mAI = \frac{3.3\text{V} - 2.0\text{V}}{1000\,\Omega} \approx 1.3\text{ mA}I=1000Ω3.3V−2.0V​≈1.3 mA — đủ sáng rõ, siêu bền cho STM32.|
+|**1× Điện trở hạn dòng `1kΩ`**|`Device:R`|"Đoạn ống nước thu hẹp" hãm dòng điện lại để không làm cháy LED và không làm quá tải chân STM32.|Mắc **nối tiếp** giữa chân STM32 và cực dương LED (`+`). Theo định luật Ohm: $I = \frac{3.3\text{V} - 2.0\text{V}}{1000\,\Omega} \approx 1.3\text{ mA}$ — đủ sáng rõ, siêu bền cho STM32.|
 
 ### **3. Điều gì xảy ra nếu mắc sai ở Chặng 2?**
 
@@ -126,10 +126,10 @@ _(Mỗi chân kéo 1 đoạn dây xanh ngắn bằng phím `W` rồi đặt nhã
 
 | Chân trên `U1` | Tên chân            | Gắn nhãn Net Label (gõ chính xác) | Dùng cho linh kiện          |
 | -------------- | ------------------- | --------------------------------- | --------------------------- |
-| **`32`**       | `PA9` _(UART1_TX)_  | **`MCU_TX`**                      | Sang chân `RXD` của `HC-05` |
-| **`31`**       | `PA10` _(UART1_RX)_ | **`MCU_RX`**                      | Sang chân `TXD` của `HC-05` |
+| **`26`**       | `PA9` _(UART1_TX)_  | **`MCU_TX`**                      | Sang chân `RXD` của `HC-05` |
+| **`27`**       | `PA10` _(UART1_RX)_ | **`MCU_RX`**                      | Sang chân `TXD` của `HC-05` |
 | **`8`**        | `PA3`               | **`BTN_MODE`**                    | Nút nhấn 1 (`Mode`)         |
-| **`33`**       | `PA8`               | **`BTN_START`**                   | Nút nhấn 2 (`Start`)        |
+| **`25`**       | `PA8`               | **`BTN_START`**                   | Nút nhấn 2 (`Start`)        |
 | **`15`**       | `PB10`              | **`LED_STAT`**                    | LED báo trạng thái          |
 
 #### Bước 2: Mắc khối Bluetooth **`HC-05`** (đặt sang một góc trống bên phải `U1`)
@@ -182,7 +182,8 @@ Sau khi vẽ xong và bấm **`Ctrl + S`**, bạn nhắn **`"check"`** (hoặc h
 - Không bị cháy mạch, nhưng giống như **hai người úp miệng vào nhau cùng nói và úp tai vào nhau cùng nghe** → màn hình Serial Monitor / Teleplot sẽ **im lìm, không nhận được dữ liệu nào**.
 > **Mẹo nhớ khi đặt tên nhãn:** Nhãn `MCU_TX` và `MCU_RX` được đặt theo **vai trò của STM32** (_MCU phát_ và _MCU thu_). Vì vậy sang bên `HC-05` bạn cứ ghép ngược chữ `T` với `R`: `TXD → MCU_RX`, `RXD → MCU_TX`.
 
- ![](<zAnh/file-20261202221737430.png>)![](<zAnh/file-20261202221737442.png>)
+Khối Bluetooth `HC-05` nối chéo UART (`TXD → MCU_RX`, `RXD → MCU_TX`):
+![](zAnh/hc05_uart_test2.png)
 Phần SW(Switch)
 ![](<zAnh/file-20261202221737451.png>)
 Đổi tên sw thành mode và start để đánh dấu
@@ -209,7 +210,7 @@ Phần SW(Switch)
 |**Mạch hạ áp Buck `MP1584EN`**|`Micromouse_Modules:Buck_MP1584EN_Module`|Giảm áp từ `7.4–8.4V` xuống đúng **`5.00V`** hiệu suất cao, ít tỏa nhiệt.|Phân biệt rõ **`IN+ / IN-`** (đầu vào pin `7.4V`) và **`OUT+ / OUT-`** (đầu ra **`+5V`**). _(Ngoài đời phải đo đồng hồ vạn năng chỉnh đúng `5.00V` trước khi cắm STM32!)_|
 |**Tụ hóa `330µF 16V`**|`Device:C_Polarized`|**"Bể nước dự trữ trên mái nhà":** Khi motor đề-pa bất ngờ kéo sụt áp pin, tụ xả điện tức thì giữ đường `+5V` đứng yên, tránh STM32 tự khởi động lại giữa mê cung.|**CÓ PHÂN CỰC (`+` / `-`)!** Chân có dấu **`+`** (nét thẳng) nối **`+5V`**, chân cong (âm `-`) nối **`GND`**. _Lắp ngược cực tụ hóa ngoài đời có thể phồng/nổ tụ!_|
 |**Tụ gốm `100nF` (`104`)**|`Device:C`|**"Màng lọc rác siêu mịn":** Tụ hóa to phản ứng chậm với nhiễu tần số cao; tụ gốm nhỏ cực nhạy sẽ dập sạch các gai nhiễu lăn tăn trên đường `+5V`.|**Không phân cực** (xoay đầu nào cũng được), mắc song song cạnh tụ hóa giữa **`+5V`** và **`GND`**.|
-|**Đèn LED báo nguồn + Trở `1kΩ`**|`Device:LED` + `Device:R`|Nhìn phát biết ngay công tắc đã bật và mạch Buck đã có **`+5V`** hay chưa (với `5V`, dòng qua LED I≈3 mAI \approx 3\text{ mA}I≈3 mA, sáng rõ và bền).|Nhớ chiều LED vừa học ở Chặng 2: **đáy tam giác (`2 / A`)** nối vào trở `1k`, **đầu mũi tên (`1 / K`)** nối xuống **`GND`**.|
+|**Đèn LED báo nguồn + Trở `1kΩ`**|`Device:LED` + `Device:R`|Nhìn phát biết ngay công tắc đã bật và mạch Buck đã có **`+5V`** hay chưa (với `5V`, dòng qua LED $I \approx 3\text{ mA}$, sáng rõ và bền).|Nhớ chiều LED vừa học ở Chặng 2: **đáy tam giác (`2 / A`)** nối vào trở `1k`, **đầu mũi tên (`1 / K`)** nối xuống **`GND`**.|
 
 ### **3. Điều gì xảy ra nếu mắc sai ở Chặng 3?**
 
@@ -255,7 +256,7 @@ text
 	    - Bấm phím **`L`** gắn nhãn **`VBAT_SW`** lên đoạn dây nối giữa `2 (COM)` và `1 (IN+)` _(để dành Chặng 6 lấy nguồn 7.4V cho động cơ!)_.
     - Chân **`2 (IN-)`** và chân **`4 (OUT-)`** của Buck `MP1584EN` → nối **`GND`** (phím `P`).
 3. **Nối tầng đầu ra `+5V` (sau Buck):**
-    - Từ chân **`3 (OUT+)`** của Buck `MP1584EN` → kéo 1 đường dây xanh đi sang phải rồi gắn ký hiệu **`+5V`** (phím `P`). _(Nhờ ký hiệu `+5V`, nó tự động cấp điện tới chân `20 (5V)` của STM32 và chân `1` của HC-05!)_
+    - Từ chân **`3 (OUT+)`** của Buck `MP1584EN` → kéo 1 đường dây xanh đi sang phải rồi gắn ký hiệu **`+5V`** (phím `P`). _(Nhờ ký hiệu `+5V`, nó tự động cấp điện tới chân `38 (5V)` của STM32 và chân `1` của HC-05!)_
 4. **Mắc song song 2 tụ lọc và 1 nhánh LED báo nguồn trên đường `+5V` đó:**
     - Lấy **`Device:C_Polarized`** → đổi giá trị thành **`330uF`** → chân **`+` (chân 1)** nối lên dây **`+5V`**, chân **`-` (chân 2)** nối **`GND`**.
     - Lấy **`Device:C`** → đổi giá trị thành **`100nF`** → 1 chân nối dây **`+5V`**, chân kia nối **`GND`**.
@@ -269,7 +270,7 @@ text
 	Vẽ xong và bấm **`Ctrl + S`**, bạn nhắn **`"check"`** (hoặc hỏi ngay nếu có gì khó hiểu về công tắc 3 chân / tụ hóa / `VBAT_SW`). Chặng 3 đạt chuẩn 100% là ta mở khóa sang **Chặng 4: Cảm biến góc quay `MPU6050` & Nguyên lý Bus `I2C1`**!
 
 ![](<zAnh/file-20261202221737470.png>)
-Pin lipo 7.4V (max 8.4v) - đầu GND gắn symbol gnd, đầu 7.4V là đầu cấp điện nối đến công tắc MTS102 ở đầu A, đầu B không sử dụng đánh dấu X, đầu COM là đầu ra nối đến đầu IN+ của Buck
+Pin lipo 7.4V (max 8.4v) - đầu GND gắn symbol gnd, đầu 7.4V là đầu cấp điện nối đến công tắc MTS102 ở đầu A, đầu B sử dụng đánh dấu X, đầu COM là đầu ra nối đến đầu IN+ của Buck
 IN- và OUT- nối với GND, đầu OUT+ được chuyển về +5V để cấp điện cho đầu +5V của STM32, LED D2, tụ hóa, ... có gắn SYMBOL +5V
 ![](<zAnh/file-20261202221737479.png>)
 Tụ hóa C1(330uF) được cấp điện qua đầu symbol +5V của Buck
@@ -318,9 +319,9 @@ text
 
                               │            │
 
-U1 Pin 24 (PB6) ──[I2C_SCL]───●────────────┼────► [3: SCL]
+U1 Pin 34 (PB6) ──[I2C_SCL]───●────────────┼────► [3: SCL]
 
-                                           │      [4: SDA] ◄──●── [I2C_SDA] ── U1 Pin 23 (PB7)
+                                           │      [4: SDA] ◄──●── [I2C_SDA] ── U1 Pin 35 (PB7)
 
                                                   [1: VCC] ◄── (+3V3)
 
@@ -333,8 +334,8 @@ U1 Pin 24 (PB6) ──[I2C_SCL]───●────────────�
 #### **Từng bước chi tiết trong KiCad 10:**
 
 1. **Gắn 2 nhãn I2C lên `U1 (STM32F103C8T6_BluePill)`:**
-    - Chân **`24 (PB6)`** → kéo đoạn dây ngắn (`W`) → gắn nhãn **`I2C_SCL`** (phím `L`).
-    - Chân **`23 (PB7)`** → kéo đoạn dây ngắn (`W`) → gắn nhãn **`I2C_SDA`** (phím `L`).
+    - Chân **`34 (PB6)`** → kéo đoạn dây ngắn (`W`) → gắn nhãn **`I2C_SCL`** (phím `L`).
+    - Chân **`35 (PB7)`** → kéo đoạn dây ngắn (`W`) → gắn nhãn **`I2C_SDA`** (phím `L`).
 2. **Đặt và nối 2 Điện trở kéo lên (`Pull-up`):**
     - Bấm **`A`** → lấy 2 con **`Device:R`**, đổi giá trị cả 2 con thành **`4.7k`**.
     - **Trở 1 (`R3`):** 1 đầu nối **`+3V3`** (phím `P`), đầu kia gắn nhãn **`I2C_SCL`**.
@@ -468,22 +469,22 @@ Mỗi con có 1 dây riêng XSHUT, tránh bật tất cả gây nhiễu, đầu 
 
 | Chân `U1` | Tên chân | Gắn nhãn Net Label (`L`) | Ghi chú                      |
 | --------- | -------- | ------------------------ | ---------------------------- |
-| **`5`**   | `PA0`    | **`ENC_L_A`**            | Encoder Trái kênh A (`TIM2`) |
-| **`6`**   | `PA1`    | **`ENC_L_B`**            | Encoder Trái kênh B (`TIM2`) |
-| **`11`**  | `PA6`    | **`ENC_R_A`**            | Encoder Phải kênh A (`TIM3`) |
-| **`12`**  | `PA7`    | **`ENC_R_B`**            | Encoder Phải kênh B (`TIM3`) |
+| **`5`**   | `PA0`    | **`ENCODER_L_A`**        | Encoder Trái kênh A (`TIM2`) |
+| **`6`**   | `PA1`    | **`ENCODER_L_B`**        | Encoder Trái kênh B (`TIM2`) |
+| **`11`**  | `PA6`    | **`ENCODER_R_A`**        | Encoder Phải kênh A (`TIM3`) |
+| **`12`**  | `PA7`    | **`ENCODER_R_B`**        | Encoder Phải kênh B (`TIM3`) |
 
 **Nhóm 7 chân điều khiển `TB6612FNG` (cạnh phải `U1`):**
 
 |Chân `U1`|Tên chân|Gắn nhãn Net Label (`L`)|Ghi chú|
 |---|---|---|---|
-|**`22`**|`PB8`|**`PWMA`**|Tốc độ Motor Trái (`TIM4_CH3`)|
-|**`21`**|`PB9`|**`PWMB`**|Tốc độ Motor Phải (`TIM4_CH4`)|
-|**`37`**|`PB12`|**`AIN1`**|Chiều quay Trái 1|
-|**`36`**|`PB13`|**`AIN2`**|Chiều quay Trái 2|
-|**`35`**|`PB14`|**`BIN1`**|Chiều quay Phải 1|
-|**`34`**|`PB15`|**`BIN2`**|Chiều quay Phải 2|
-|**`25`**|`PB5`|**`STBY`**|Bật/tắt mạch cầu H|
+|**`36`**|`PB8`|**`PWMA`**|Tốc độ Motor Trái (`TIM4_CH3`)|
+|**`37`**|`PB9`|**`PWMB`**|Tốc độ Motor Phải (`TIM4_CH4`)|
+|**`21`**|`PB12`|**`AIN1`**|Chiều quay Trái 1|
+|**`22`**|`PB13`|**`AIN2`**|Chiều quay Trái 2|
+|**`23`**|`PB14`|**`BIN1`**|Chiều quay Phải 1|
+|**`24`**|`PB15`|**`BIN2`**|Chiều quay Phải 2|
+|**`33`**|`PB5`|**`STBY`**|Bật/tắt mạch cầu H|
 
 **2 chân còn dư duy nhất trên `U1`:** Chấm dấu **`X`** (phím **`Q`**) vào chân **`7 (PA2)`** và **`16 (PB11)`** _(để toàn bộ 40/40 chân của `U1` không còn chân nào bị bỏ ngỏ!)_.
 
@@ -513,12 +514,12 @@ Mỗi con có 1 dây riêng XSHUT, tránh bật tất cả gây nhiễu, đầu 
 1. Bấm **`A`** → vào **`Micromouse_Modules`** → chọn **`Motor_N20_Encoder_UET`** → đặt **2 cái** cạnh `TB6612FNG` (có thể đổi tên hiển thị thành `Motor_Left` và `Motor_Right` cho dễ phân biệt).
 2. Nối đủ 6 chân cho từng motor:
 
-|Chân `Motor_N20_Encoder_UET`|Motor Trái (`M1`)|Motor Phải (`M2`)|
+|Chân `Motor_N20_Encoder_UET`|Motor Trái (`M1`)|Motor Phải (`M3`)|
 |---|---|---|
 |**`1 (M1)`**|Nhãn **`M_L1`**|Nhãn **`M_R1`**|
 |**`2 (VCC_3V3)`**|**`+3V3`** (phím `P`)|**`+3V3`** (phím `P`)|
-|**`3 (C1_ENC_A)`**|Nhãn **`ENC_L_A`**|Nhãn **`ENC_R_A`**|
-|**`4 (C2_ENC_B)`**|Nhãn **`ENC_L_B`**|Nhãn **`ENC_R_B`**|
+|**`3 (C1_ENC_A)`**|Nhãn **`ENCODER_L_A`**|Nhãn **`ENCODER_R_A`**|
+|**`4 (C2_ENC_B)`**|Nhãn **`ENCODER_L_B`**|Nhãn **`ENCODER_R_B`**|
 |**`5 (GND)`**|**`GND`** (phím `P`)|**`GND`** (phím `P`)|
 |**`6 (M2)`**|Nhãn **`M_L2`**|Nhãn **`M_R2`**|
 
@@ -540,5 +541,11 @@ Lưu xong (`Ctrl + S`), bạn nhắn **`"check"`** — mình sẽ kiểm tra ch�
 ![](zAnh/file-20261203083538275.png)
 VBAT_SW nối thẳng với đầu ra SW3 của pin lipo 2S, đầu ra 7.4V đảm bảo cung cấp đủ điện cho TB6612FNG, trên đó mắc song song tụ hóa 330uF và tụ gốm 100nF
 ![](zAnh/file-20261203085118471.png)
-Đầu +3v3 nối với đầu ra +3V3 của stm32 để nhận logic từ stm32 và STBY từ 
+Đầu `+3V3` nối với đầu ra `+3V3` của STM32 để cấp nguồn logic, còn `STBY` nối từ chân `33 (PB5)` của STM32 để bật/ngủ mạch cầu H.
+
+2 động cơ `Motor_N20_Encoder_UET` (`M1` Trái và `M3` Phải) nối dây lực `M_L1/M_L2`, `M_R1/M_R2` và 4 dây Hall Encoder `ENCODER_L/R_A/B`:
+![](zAnh/motors_n20_test2.png)
+
+2 cờ `PWR_FLAG` gắn vào `+5V` và `GND` để KiCad xác nhận nguồn cấp ngoài (chốt ERC = 0 lỗi, 0 cảnh báo):
+![](zAnh/pwr_flag_test2.png)
 

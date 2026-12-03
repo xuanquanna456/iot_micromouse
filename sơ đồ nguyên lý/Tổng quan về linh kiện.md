@@ -92,6 +92,9 @@ Nối nguồn +3V3 (đầu ra chân `18`) và 2 chân `GND` (`19`, `20`) ở đ�
 Toàn cảnh `U1` sau khi chuẩn hóa 40 chân (dấu `X` là các chân không sử dụng):
 ![](<zAnh/file-20261202221737423.png>)
 Chân **`38 (5V)`** chỉ **nhận `5V` đi vào** từ mạch hạ áp Buck `U3`, đưa qua con chip ổn áp (LDO) gắn sẵn trên bo Blue Pill để hạ xuống **`3.3V`** nuôi vi điều khiển STM32 và **phát `3.3V` ra** ở chân `18 (3V3)` và `40 (3V3)`.
+**Tận dụng 2 đầu để chia tải theo cụm (đường dây sẽ cực ngắn):**
+- **Từ đầu chân `40 (3V3)` (phía trên / đầu SWD):** rẽ nhánh cấp cho cụm cảm biến ở nửa trên xe (`MPU6050`, `4× VL53L0X`, điện trở kéo lên `R3, R4`).
+- **Từ đầu chân `18 (3V3)` (phía dưới / đầu USB):** rẽ nhánh cấp cho cụm nửa dưới (`VCC` của `TB6612FNG` và nguồn `3V3` cho `2× Hall Encoder M1, M3`).
 -> Chặng 2
 # **MỞ KHÓA CHẶNG 2: Debug & Tương tác cơ bản (`HC-05` + 2 Nút nhấn + LED trạng thái)**
 
@@ -543,6 +546,8 @@ Lưu xong (`Ctrl + S`), bạn nhắn **`"check"`** — mình sẽ kiểm tra ch�
 
 ![](zAnh/file-20261203083538275.png)
 VBAT_SW nối thẳng với đầu ra SW3 của pin lipo 2S, đầu ra 7.4V đảm bảo cung cấp đủ điện cho TB6612FNG, trên đó mắc song song tụ hóa 330uF và tụ gốm 100nF
+- **`C3 (330µF)` (tụ hóa, có phân cực `+ / -`)**: Mắc song song giữa `VBAT_SW` và `GND` ngay sát `VM`. Đóng vai trò **"bình dự trữ điện"** xả bù tức thì khi 2 motor đề-pa kéo dòng đột ngột. _(Cực `+` lên `VBAT_SW`, cực `-` xuống `GND`.)_
+- **`C4 (100nF)` (tụ gốm, không phân cực)**: Mắc song song cạnh `C3`. Lọc các **gai nhiễu tần số cao** do chổi than motor và xung PWM tạo ra, không cho nhiễu dội ngược về mạch Buck và STM32.
 ![](zAnh/file-20261203085118471.png)
 Đầu `+3V3` nối với đầu ra `+3V3` của STM32 để cấp nguồn logic, còn `STBY` nối từ chân `33 (PB5)` của STM32 để bật/ngủ mạch cầu H.
 

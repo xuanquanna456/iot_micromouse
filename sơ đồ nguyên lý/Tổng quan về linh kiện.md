@@ -453,9 +453,9 @@ Mỗi con có 1 dây riêng XSHUT, tránh bật tất cả gây nhiễu, đầu 
 |---|---|---|---|
 |**Driver `TB6612FNG`**|`Micromouse_Modules:TB6612FNG_Module`|**16 chân chia làm 3 tầng rõ rệt:**  <br>- **Tầng nguồn lực:** `1 (VM)` → **`VBAT_SW`** (`7.4V` sau công tắc).  <br>- **Tầng nguồn logic:** `2 (VCC)` → **`+3V3`**; cả 3 chân `3, 8, 16 (GND)` → **`GND`**.  <br>- **7 chân nhận lệnh từ STM32:** `AIN1/AIN2` & `BIN1/BIN2` (chọn chiều tiến/lùi/phanh), `PWMA/PWMB` (chân ga chỉnh tốc độ), `STBY` (bật/ngủ chip cầu H).  <br>- **4 chân công suất ra motor:** `4 (AO1), 5 (AO2)` ra Motor Trái; `7 (BO1), 6 (BO2)` ra Motor Phải.|**Tách tuyệt đối 2 tầng điện áp:**  <br>- `VM` **bắt buộc** nối `VBAT_SW` (`7.4V` sau công tắc), tuyệt đối không lấy từ `+5V`/`+3V3` của STM32.  <br>- `VCC` nối **`+3V3`** (khớp mức logic STM32).  <br>- Phải nối đủ **cả 3 chân `GND`** (`3, 8, 16`).|
 |**Tụ lọc nguồn lực `VM`** (`C3 = 330uF` + `C4 = 100nF`)|`Device:C_Polarized` (`330uF`) + `Device:C` (`100nF`)|Đặt song song giữa **`VBAT_SW`** và **`GND`** ngay sát chân `1 (VM)` của `TB6612FNG`.|Cấp dòng xung đột ngột khi 2 motor đề-pa/đảo chiều và triệt nhiễu chổi than dội ngược về mạch Buck & STM32. _(Nhớ chiều tụ hóa `C3`: `+` lên `VBAT_SW`, `-` xuống `GND`!)_|
-|**2× Motor N20 Encoder (6P chuẩn UET)**|**`Micromouse_Modules:Motor_N20_Encoder_UET`** _(chọn đúng bản có đuôi `_UET`!)_|6 dây chuẩn Docs:  <br>- `1 (M1)`, `6 (M2)`: 2 dây lực vào motor.  <br>- `2 (VCC_3V3)`, `5 (GND)`: nguồn `3.3V` nuôi mắt từ Hall.  <br>- `3 (C1_ENC_A)`, `4 (C2_ENC_B)`: 2 kênh xung lệch pha 90° đo quãng đường & chiều quay.|**Cắm đúng 2 cặp chân Timer phần cứng STM32:**  <br>- Motor Trái → **`PA0, PA1`** (**`TIM2`**)  <br>- Motor Phải → **`PA6, PA7`** (**`TIM3`**)  <br>Nhờ dùng đúng 2 Timer phần cứng này, STM32 tự đếm xung ngầm siêu nhanh không bao giờ bị hụt xung!|
+|**2× Motor N20 Encoder (6P thực tế đã đo)**|**`Micromouse_Modules:Motor_N20_Encoder_UET`** _(chọn đúng bản có đuôi `_UET`!)_|6 dây chuẩn thực tế:  <br>- `1 (M1)`, `6 (M2)`: 2 dây lực vào motor.  <br>- `2 (GND)`, `5 (VCC_3V3)`: nguồn `3.3V` nuôi mắt từ Hall.  <br>- `3 (C1_ENC_A)`, `4 (C2_ENC_B)`: 2 kênh xung lệch pha 90° đo quãng đường & chiều quay.|**Cắm đúng 2 cặp chân Timer phần cứng STM32:**  <br>- Motor Trái → **`PA0, PA1`** (**`TIM2`**)  <br>- Motor Phải → **`PA6, PA7`** (**`TIM3`**)  <br>Nhờ dùng đúng 2 Timer phần cứng này, STM32 tự đếm xung ngầm siêu nhanh không bao giờ bị hụt xung!|
 
-> **Cảnh báo chọn đúng Symbol Motor:** Trong thư viện có 2 bản `Motor_N20_Encoder` (bản cũ) và **`Motor_N20_Encoder_UET`** (bản mới khớp Docs STM32 — chân `2 = VCC_3V3`, chân `5 = GND`). Bạn **bắt buộc chọn `Motor_N20_Encoder_UET`** nhé!
+> **Cảnh báo chọn đúng Symbol Motor:** Trong thư viện có 2 bản `Motor_N20_Encoder` (bản cũ) và **`Motor_N20_Encoder_UET`** (bản mới đã cập nhật đúng thứ tự chân đo thực tế: `2 = GND`, `5 = VCC_3V3`). Bạn **bắt buộc chọn `Motor_N20_Encoder_UET`** nhé!
 
 ---
 
@@ -463,7 +463,7 @@ Mỗi con có 1 dây riêng XSHUT, tránh bật tất cả gây nhiễu, đầu 
 
 - **Nối `VM` của `TB6612FNG` vào `+5V` (đầu ra Buck) thay vì `VBAT_SW` (`7.4V`):** Motor chạy yếu hơn, đồng thời mỗi lúc kẹt bánh/đề-pa sẽ kéo sập luôn đường `5V` làm STM32 reset liên tục!
 - **Quên nối `STBY` (để hở hoặc nối `GND`):** Chip `TB6612FNG` ngủ im re — dù code xuất PWM 100% bánh xe vẫn đứng bất động.
-- **Đảo nhầm chân `2 (VCC_3V3)` và `5 (GND)` trên jack 6P motor:** Cháy cảm biến Hall ở đuôi động cơ N20 ngay khi cấp điện.
+- **Đảo nhầm chân `2 (GND)` và `5 (VCC_3V3)` trên jack 6P motor:** Cháy cảm biến Hall ở đuôi động cơ N20 ngay khi cấp điện.
 
 ---
 
@@ -523,10 +523,10 @@ Mỗi con có 1 dây riêng XSHUT, tránh bật tất cả gây nhiễu, đầu 
 |Chân `Motor_N20_Encoder_UET`|Motor Trái (`M1`)|Motor Phải (`M3`)|
 |---|---|---|
 |**`1 (M1)`**|Nhãn **`M_L1`**|Nhãn **`M_R1`**|
-|**`2 (VCC_3V3)`**|**`+3V3`** (phím `P`)|**`+3V3`** (phím `P`)|
+|**`2 (GND)`**|**`GND`** (phím `P`)|**`GND`** (phím `P`)|
 |**`3 (C1_ENC_A)`**|Nhãn **`ENCODER_L_A`**|Nhãn **`ENCODER_R_A`**|
 |**`4 (C2_ENC_B)`**|Nhãn **`ENCODER_L_B`**|Nhãn **`ENCODER_R_B`**|
-|**`5 (GND)`**|**`GND`** (phím `P`)|**`GND`** (phím `P`)|
+|**`5 (VCC_3V3)`**|**`+3V3`** (phím `P`)|**`+3V3`** (phím `P`)|
 |**`6 (M2)`**|Nhãn **`M_L2`**|Nhãn **`M_R2`**|
 
 ---

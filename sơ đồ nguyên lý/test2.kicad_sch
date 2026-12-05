@@ -1325,7 +1325,7 @@
 					)
 				)
 			)
-			(property "Description" "N20 6V 500RPM Motor with Hall Encoder 6-pin Header (UET order: M1, 3V3, C1, C2, GND, M2)"
+			(property "Description" "N20 6V 500RPM Motor with Hall Encoder 6-pin Header (measured order: M1, GND, C1, C2, 3V3, M2)"
 				(at 0 -18.41 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1382,7 +1382,7 @@
 				(pin power_in line
 					(at -10.16 3.81 0)
 					(length 2.54)
-					(name "VCC_3V3"
+					(name "GND"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1436,7 +1436,7 @@
 				(pin power_in line
 					(at -10.16 -3.81 0)
 					(length 2.54)
-					(name "GND"
+					(name "VCC_3V3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3845,7 +3845,7 @@
 	)
 	(wire
 		(pts
-			(xy 231.14 92.71) (xy 248.92 92.71)
+			(xy 227.33 92.71) (xy 248.92 92.71)
 		)
 		(stroke
 			(width 0)
@@ -3902,6 +3902,26 @@
 			(type default)
 		)
 		(uuid "1dede9d9-5418-4470-b635-59214d8decdd")
+	)
+	(wire
+		(pts
+			(xy 234.95 100.33) (xy 234.95 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ec2783ee-c54e-42bb-968c-28a0eceffaad")
+	)
+	(wire
+		(pts
+			(xy 231.14 107.95) (xy 234.95 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "35f761c4-6571-45c8-bf0a-913e3dbb2364")
 	)
 	(wire
 		(pts
@@ -3985,13 +4005,33 @@
 	)
 	(wire
 		(pts
-			(xy 234.95 127) (xy 248.92 127)
+			(xy 233.68 127) (xy 248.92 127)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "2d8c60f3-9196-420e-b139-c3c91d53a29e")
+	)
+	(wire
+		(pts
+			(xy 233.68 127) (xy 233.68 138.43)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4a8dd8b7-f02d-4636-8cc8-9866711cce52")
+	)
+	(wire
+		(pts
+			(xy 233.68 138.43) (xy 240.03 138.43)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ec76da51-c1b9-4395-a83e-94cd05804757")
 	)
 	(wire
 		(pts
@@ -4745,13 +4785,33 @@
 	)
 	(wire
 		(pts
-			(xy 234.95 119.38) (xy 248.92 119.38)
+			(xy 240.03 119.38) (xy 248.92 119.38)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "d77c4a86-ca07-44cc-b5c7-8e1f64d8af34")
+	)
+	(wire
+		(pts
+			(xy 240.03 110.49) (xy 240.03 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4207cdf2-7c67-4ed7-a9d0-17dfcafa7093")
+	)
+	(wire
+		(pts
+			(xy 236.22 110.49) (xy 240.03 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d706c010-8235-4141-9aa2-3d8a13339902")
 	)
 	(wire
 		(pts
@@ -5727,7 +5787,7 @@
 				)
 			)
 		)
-		(property "Description" "N20 6V 500RPM Motor with Hall Encoder 6-pin Header (UET order: M1, 3V3, C1, C2, GND, M2)"
+		(property "Description" "N20 6V 500RPM Motor with Hall Encoder 6-pin Header (measured order: M1, GND, C1, C2, 3V3, M2)"
 			(at 259.08 141.6 0)
 			(hide yes)
 			(show_name no)
@@ -6414,8 +6474,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 234.95 100.33 0)
+		(lib_id "power:+3V3")
+		(at 231.14 107.95 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6426,7 +6486,7 @@
 		(fields_autoplaced yes)
 		(uuid "18616bb4-4d3c-4132-b310-37f4dd515a39")
 		(property "Reference" "#PWR044"
-			(at 234.95 106.68 0)
+			(at 231.14 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6436,8 +6496,8 @@
 				)
 			)
 		)
-		(property "Value" "GND"
-			(at 234.95 105.41 0)
+		(property "Value" "+3V3"
+			(at 231.14 102.87 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6447,7 +6507,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 234.95 100.33 0)
+			(at 231.14 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6458,7 +6518,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 234.95 100.33 0)
+			(at 231.14 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6468,8 +6528,8 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 234.95 100.33 0)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 231.14 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8131,7 +8191,7 @@
 				)
 			)
 		)
-		(property "Description" "N20 6V 500RPM Motor with Hall Encoder 6-pin Header (UET order: M1, 3V3, C1, C2, GND, M2)"
+		(property "Description" "N20 6V 500RPM Motor with Hall Encoder 6-pin Header (measured order: M1, GND, C1, C2, 3V3, M2)"
 			(at 259.08 114.93 0)
 			(hide yes)
 			(show_name no)
@@ -9575,8 +9635,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 234.95 119.38 0)
+		(lib_id "power:GND")
+		(at 236.22 110.49 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9587,7 +9647,7 @@
 		(fields_autoplaced yes)
 		(uuid "a0e0868b-6d8e-47d7-947a-5a4738cbc9b9")
 		(property "Reference" "#PWR042"
-			(at 234.95 123.19 0)
+			(at 236.22 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9597,8 +9657,8 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
-			(at 234.95 114.3 0)
+		(property "Value" "GND"
+			(at 236.22 115.57 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9608,7 +9668,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 234.95 119.38 0)
+			(at 236.22 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9619,7 +9679,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 234.95 119.38 0)
+			(at 236.22 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9629,8 +9689,8 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 234.95 119.38 0)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 236.22 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10477,8 +10537,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 234.95 127 0)
+		(lib_id "power:+3V3")
+		(at 240.03 138.43 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10489,7 +10549,7 @@
 		(fields_autoplaced yes)
 		(uuid "ca9d81ed-c11c-409f-bfff-0df619495259")
 		(property "Reference" "#PWR043"
-			(at 234.95 133.35 0)
+			(at 240.03 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10499,8 +10559,8 @@
 				)
 			)
 		)
-		(property "Value" "GND"
-			(at 234.95 132.08 0)
+		(property "Value" "+3V3"
+			(at 240.03 133.35 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10510,7 +10570,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 234.95 127 0)
+			(at 240.03 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10521,7 +10581,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 234.95 127 0)
+			(at 240.03 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10531,8 +10591,8 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 234.95 127 0)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 240.03 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11497,8 +11557,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 231.14 92.71 0)
+		(lib_id "power:GND")
+		(at 227.33 92.71 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11509,7 +11569,7 @@
 		(fields_autoplaced yes)
 		(uuid "fd81e5e3-24e0-40ee-9a5b-f7883012b116")
 		(property "Reference" "#PWR041"
-			(at 231.14 96.52 0)
+			(at 227.33 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11519,8 +11579,8 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
-			(at 231.14 87.63 0)
+		(property "Value" "GND"
+			(at 227.33 97.79 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11530,7 +11590,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 231.14 92.71 0)
+			(at 227.33 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11541,7 +11601,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 231.14 92.71 0)
+			(at 227.33 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11551,8 +11611,8 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 231.14 92.71 0)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 227.33 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

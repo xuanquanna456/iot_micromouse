@@ -6,8 +6,8 @@ So với bản nháp cũ nhiều đồ phụ, danh sách linh kiện cốt lõi 
 | STT | Linh kiện trên mạch                                                                                                                   | SL  | Tên Symbol trong KiCad 10                                                                              | Vai trò ngắn gọn                                                         |
 | --- | ------------------------------------------------------------------------------------------------------------------------------------- | --- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
 | 1   | **STM32F103C8T6 (Blue Pill)**                                                                                                         | 1   | `Micromouse_Modules:STM32F103C8T6_BluePill`                                                            | Bộ não trung tâm (đọc cảm biến, chạy PID + Flood Fill)                   |
-| 2   | **Module Bluetooth HC-05** _(rào cái 6P ZS-040 rút rời khi thi)_                                                                      | 1   | `Micromouse_Modules:HC-05_ZS040_6P`                                                                | Gửi log debug PID về laptop (rút ra khi vào sân thi)                     |
-| 3   | **Pin K969 2S 7.4V → Jack `JST-PH 2.0` (2P)**                                                                                         | 1   | `Micromouse_Modules:LiPo_2S_7V4_JST_PH` _(hoặc `Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical`)_ | Cổng cấp nguồn pin 2S (`7.4V`, đầy `8.4V`)                               |
+| 2   | **Module Bluetooth HC-05** _(rào cái 6P ZS-040 rút rời khi thi)_                                                                      | 1   | `Micromouse_Modules:HC-05_ZS040_6P`                                                                    | Gửi log debug PID về laptop (rút ra khi vào sân thi)                     |
+| 3   | **Pin Tattu R-Line V1.0 2S 7.4V 550mAh 95C → Jack `XT30-M` (khớp `XT30U-F`)**                                                         | 1   | `Micromouse_Modules:LiPo_2S_7V4_XT30` _(footprint `Connector_AMASS:AMASS_XT30U-M_1x02_P5.0mm_Vertical`)_ | Cổng cấp nguồn pin 2S (`7.4V`, đầy `8.4V`)                               |
 | 4   | **Công tắc nguồn chính `MTS-102` (≥ 3A)**                                                                                             | 1   | `Micromouse_Modules:Switch_Toggle_MTS102_SPDT`                                                         | Ngắt/mở điện toàn xe an toàn (thay cho công tắc nhỏ `SS12D00`)           |
 | 5   | **Mạch hạ áp Buck `MP1584EN`**                                                                                                        | 1   | `Micromouse_Modules:Buck_MP1584EN_Module`                                                              | Hạ áp pin `7.4–8.4V` xuống đúng **`5.00V`** nuôi STM32                   |
 | 6   | **IMU `MPU6050` (`GY-521`)**                                                                                                          | 1   | `Micromouse_Modules:IMU_MPU6050_GY521_Module`                                                          | Cảm biến con quay hồi chuyển đo góc quay `90°/180°`                      |
@@ -31,7 +31,7 @@ Ta sẽ đi đúng **6 chặng** khớp 1-1 với Mục 10 trong Docs (từ đơ
 |---|---|---|---|
 |**1**|**Bộ não trung tâm & Cổng nạp**|`STM32F103C8T6_BluePill` + hiểu `ST-Link V2`|Cách STM32 nhận `5V` → tự tạo `3.3V`, phân biệt chân nguồn / chân tín hiệu / chân **cấm dùng**|
 |**2**|**Debug & Tương tác cơ bản**|`HC-05_ZS040_6P` + 2 Nút nhấn (`Mode`, `Start`) + LED & Trở|Nguyên lý truyền tin `UART` (nối chéo `TX ↔ RX`), nguyên lý `INPUT_PULLUP` của nút nhấn, trở hạn dòng cho LED|
-|**3**|**Khối Nguồn Pin 2S**|Jack `JST-PH 2.0` + Công tắc `MTS-102` + Buck `MP1584EN` + Tụ `330µF` & `100nF` + LED báo nguồn|Cách dòng điện đi từ pin `7.4V` qua công tắc → Buck `5V`, vai trò của tụ hóa vs tụ gốm, cách đánh nhãn `VBAT_SW`|
+|**3**|**Khối Nguồn Pin 2S**|Jack `XT30-M` + Công tắc `MTS-102` + Buck `MP1584EN` + Tụ `330µF` & `100nF` + LED báo nguồn|Cách dòng điện đi từ pin `7.4V` qua công tắc → Buck `5V`, vai trò của tụ hóa vs tụ gốm, cách đánh nhãn `VBAT_SW`|
 |**4**|**Cảm biến góc quay & Bus I2C**|`IMU_MPU6050_GY521` + 2 Điện trở kéo lên|Nguyên lý **Bus I2C** mắc song song (`PB6 = SCL`, `PB7 = SDA`), tại sao cần điện trở kéo lên (`Pull-up`)|
 |**5**|**Mảng 4 mắt Laser dò tường**|4× `VL53L0X_Module`|Cách 4 cảm biến dùng chung 2 dây I2C mà không "nói đè nhau" nhờ 4 chân `XSHUT` (`PA4, PA5, PB0, PB1`)|
 |**6**|**Khối Động cơ & Encoder + Tổng kiểm ERC**|`TB6612FNG` + Tụ lọc `VM` + 2× `Motor_N20_Encoder_UET` + `PWR_FLAG`|Tách nguồn lực `VM (7.4V)` và nguồn logic `VCC (3.3V)`, PWM chỉnh tốc độ, đọc xung Encoder phần cứng (`TIM2`, `TIM3`) và chạy **ERC = 0 lỗi**|
@@ -174,7 +174,7 @@ _(Mỗi chân kéo 1 đoạn dây xanh ngắn bằng phím `W` rồi đặt nhã
 
 ### **Điều kiện qua Chặng 2**
 
-Sau khi vẽ xong và bấm **`Ctrl + S`**, bạn nhắn **`"check"`** (hoặc hỏi ngay nếu có chỗ nào lấn cấn về cách nối chéo `TX/RX` hay chiều LED). Mình kiểm tra đạt chuẩn Chặng 2 xong ta sẽ sang **Chặng 3: Khối Nguồn Pin 2S (Jack `JST-PH 2.0` + Công tắc `MTS-102` + Buck `MP1584EN` + Tụ lọc + LED báo nguồn)**!
+Sau khi vẽ xong và bấm **`Ctrl + S`**, bạn nhắn **`"check"`** (hoặc hỏi ngay nếu có chỗ nào lấn cấn về cách nối chéo `TX/RX` hay chiều LED). Mình kiểm tra đạt chuẩn Chặng 2 xong ta sẽ sang **Chặng 3: Khối Nguồn Pin 2S (Jack `XT30-M` + Công tắc `MTS-102` + Buck `MP1584EN` + Tụ lọc + LED báo nguồn)**!
 ### Lí do không nối TX với TX, RX với RX
 
 ### **1. Ý nghĩa tên chân**
@@ -199,7 +199,7 @@ Phần SW(Switch)
 
 ### **1. Chặng 3 đóng vai trò gì? (Hiểu bằng phép so sánh)**
 
-- Pin LiPo **K969 2S** có điện áp **`7.4V`** (lúc sạc đầy lên tới **`8.4V`**) — giống như **đường ống nước áp suất rất mạnh** để đẩy 2 động cơ chạy khỏe.
+- Pin LiPo **Tattu R-Line V1.0 2S 550mAh 95C** có điện áp **`7.4V`** (lúc sạc đầy lên tới **`8.4V`**) — giống như **đường ống nước áp suất rất mạnh** để đẩy 2 động cơ chạy khỏe.
 - Nhưng bộ não `STM32` chỉ chịu được **`5V`** (đưa `8.4V` thẳng vào là cháy chip ngay!). Vì vậy Chặng 3 đóng vai trò như **trạm van giảm áp + bể dự trữ nước**:
     - Có **van khóa tổng** (`MTS-102`) để tắt/mở điện toàn xe trong 1 cái gạt.
     - Có **van giảm áp** (`Buck MP1584EN`) hạ `7.4–8.4V` xuống đúng **`5.00V`** sạch sẽ nuôi `STM32` và `HC-05`.
@@ -211,7 +211,7 @@ Phần SW(Switch)
 
 |Linh kiện|Symbol KiCad 10|Nó làm gì (dễ hiểu)|Lưu ý sống còn|
 |---|---|---|---|
-|**Jack Pin 2S `JST-PH 2.0`**|`Micromouse_Modules:LiPo_2S_7V4_JST_PH`|Cổng cắm dây xả pin K969 2S (`1: +7.4V`, `2: GND`).|Pin 2S đầy là `8.4V`, tuyệt đối không để `+` chạm `-`. _(Sau này sang bước vẽ PCB ta sẽ kiểm tra đúng chiều dây Đỏ/Đen của pin thật)._|
+|**Jack Pin 2S `XT30-M` (khớp `XT30U-F`)**|`Micromouse_Modules:LiPo_2S_7V4_XT30`|Cổng cắm dây xả pin Tattu R-Line V1.0 2S (`1: GND` cạnh vát, `2: +7.4V` cạnh phẳng).|Pin 2S đầy là `8.4V`, dòng xả `95C` rất lớn nên tuyệt đối không để `+` chạm `−`. _(Đã đảo chuẩn cực AMASS `1:− / 2:+`; vẫn luôn đo VOM kiểm lại trước khi cắm pin thật)._|
 |**Công tắc nguồn `MTS-102` (≥ 3A)**|`Micromouse_Modules:Switch_Toggle_MTS102_SPDT`|"Cầu dao tổng" ngắt mở nguồn pin cho toàn bộ xe. Chịu dòng ≥ 3A nên không bị chảy nhựa khi 2 motor đề-pa.|Có **3 chân (`1: A`, `2: COM`, `3: B`)**: chân **`2 (COM)` ở giữa** sẽ chạm sang `1` hoặc `3` tùy chiều gạt. Ta dùng `1` và `2` làm công tắc Bật/Tắt, còn chân `3` bỏ trống (đánh dấu **`X`**).|
 |**Mạch hạ áp Buck `MP1584EN`**|`Micromouse_Modules:Buck_MP1584EN_Module`|Giảm áp từ `7.4–8.4V` xuống đúng **`5.00V`** hiệu suất cao, ít tỏa nhiệt.|Phân biệt rõ **`IN+ / IN-`** (đầu vào pin `7.4V`) và **`OUT+ / OUT-`** (đầu ra **`+5V`**). _(Ngoài đời phải đo đồng hồ vạn năng chỉnh đúng `5.00V` trước khi cắm STM32!)_|
 |**Tụ hóa `330µF 16V`**|`Device:C_Polarized`|**"Bể nước dự trữ trên mái nhà":** Khi motor đề-pa bất ngờ kéo sụt áp pin, tụ xả điện tức thì giữ đường `+5V` đứng yên, tránh STM32 tự khởi động lại giữa mê cung.|**CÓ PHÂN CỰC (`+` / `-`)!** Chân có dấu **`+`** (nét thẳng) nối **`+5V`**, chân cong (âm `-`) nối **`GND`**. _Lắp ngược cực tụ hóa ngoài đời có thể phồng/nổ tụ!_|
@@ -251,12 +251,12 @@ text
 #### **Từng bước chi tiết trong KiCad 10:**
 
 1. **Lấy 3 module nguồn từ thư viện `Micromouse_Modules`** (phím **`A`**):
-    - **`LiPo_2S_7V4_JST_PH`** (Jack pin 2S)
+    - **`LiPo_2S_7V4_XT30`** (Jack pin 2S `XT30-M`, footprint `Connector_AMASS:AMASS_XT30U-M_1x02_P5.0mm_Vertical`)
     - **`Switch_Toggle_MTS102_SPDT`** (Công tắc nguồn chính)
     - **`Buck_MP1584EN_Module`** (Mạch hạ áp 5V)
 2. **Nối tầng đầu vào Pin `7.4V` (trước Buck):**
-    - Chân **`2 (GND)`** của Jack pin → ký hiệu **`GND`** (phím `P`).
-    - Chân **`1 (+7.4V)`** của Jack pin → kéo dây xanh (`W`) vào chân **`1 (A)`** của công tắc `MTS-102`.
+    - Chân **`1 (GND)`** của Jack pin → ký hiệu **`GND`** (phím `P`).
+    - Chân **`2 (+7.4V)`** của Jack pin → kéo dây xanh (`W`) vào chân **`1 (A)`** của công tắc `MTS-102`.
     - Chân **`3 (B)`** của công tắc `MTS-102` → chấm dấu **`X`** No-Connect (phím **`Q`**).
     - Chân **`2 (COM)`** của công tắc `MTS-102` → kéo dây xanh (`W`) vào chân **`1 (IN+)`** của Buck `MP1584EN`.
 	    - Bấm phím **`L`** gắn nhãn **`VBAT_SW`** lên đoạn dây nối giữa `2 (COM)` và `1 (IN+)` _(để dành Chặng 6 lấy nguồn 7.4V cho động cơ!)_.

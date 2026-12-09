@@ -1,7 +1,7 @@
 # Tổng hợp Footprint & Thông số đo thực tế (`test2`)
 
 > **Lưu ý khi chuyển sang PCB (`F8`):**
-> - **Nhóm A (13 module tùy chỉnh):** Đã gắn sẵn tự động theo symbol `Micromouse_Modules:*` — bạn **không cần nhập tay** (chỉ cần đo kiểm 3 món còn dấu `⏳`, rồi bấm `Update PCB from Schematic` `F8`).
+> - **Nhóm A (13 module — 12 dùng `Micromouse_Modules:*`, `BT1` dùng `Connector_AMASS:*` có sẵn model 3D):** Đã gắn sẵn tự động theo symbol — bạn **không cần nhập tay** (chỉ cần đo kiểm 3 món còn dấu `⏳`, rồi bấm `Update PCB from Schematic` `F8`).
 > - **Nhóm B (12 linh kiện cơ bản):** Hiện cố ý **để trống** trong `test2.kicad_sch` để bạn tự tay gán trong **`Tools → Assign Footprints...`** theo đúng bảng dưới đây.
 
 ---
@@ -10,17 +10,17 @@
 
 ### Nhóm A — 13 Module tùy chỉnh (`Micromouse_Modules`, đã tự gắn sẵn)
 
-| Ref | Giá trị / Tên mạch | Tên Footprint để kiểm trong KiCad 10 | Trạng thái | Ghi chú thực tế đã đo |
-|---|---|---|---|---|
-| **`U1`** | `STM32F103C8T6_BluePill` | `Micromouse_Modules:STM32F103C8T6_BluePill` | ✅ Khớp sẵn | `2×20`, `X = 15.24 mm`, `Y = 48.26 mm`, thân `22.8 × 53.0 mm`, `SWD` trên / `USB` dưới |
-| **`U2`** | `HC-05_ZS040_6P` | `Micromouse_Modules:HC-05_ZS040_6P` | ✅ Khớp sẵn | Header cái đứng `1×6` (`12.7 mm`), phủ `6.5 × 16.5 mm`, mặt sau `EN–VCC–GND–TXD–RXD–STATE` |
-| **`U3`** | `Buck_MP1584EN_Module` | `Micromouse_Modules:Buck_MP1584EN_Module` | ✅ Đã cập nhật | Đã sửa theo số đo: `22.1 × 16.8 mm`, 8 lỗ, `X = 19.36 mm`, `Y_ngoài = 13.74 mm` |
-| **`U4`** | `IMU_MPU6050_GY521_Module` | `Micromouse_Modules:IMU_MPU6050_GY521_Module` | ⏳ Cần đo lại | Hiện để `1×8` (`17.78 mm`), thân `16.0 × 20.98 mm` — kiểm dài × rộng bo thật |
-| **`U5–U8`** | `VL53L0X_Module` (×4) | `Micromouse_Modules:VL53L0X_Module` | ✅ Đã cập nhật | Đã sửa **4+2**: `12.9 × 10.2 mm`; hàng `1×4` (`X=0`: `VIN,GND,SCL,SDA`) + 2 pad lưng (`X=+3.00`: `6:XSHUT`, `5:GPIO1`) |
-| **`U9`** | `TB6612FNG_Module` | `Micromouse_Modules:TB6612FNG_Module` | ✅ Đã cập nhật | Đã sửa viền bo gọn **`17.2 × 20.3 mm`** (`X = 15.24 mm`, `Y = 17.78 mm`) |
-| **`M1, M3`** | `Motor_Left`, `Motor_Right` | `Micromouse_Modules:Motor_N20_Encoder_UET` | ✅ Đã cập nhật | Đã đảo **`2:GND ↔ 5:3V3`** cả trong symbol, footprint & dây `test2.kicad_sch` (`1:M1, 2:GND, 3:C1, 4:C2, 5:3V3, 6:M2`) |
-| **`BT1`** | `LiPo_2S_7V4_JST_PH` | `Micromouse_Modules:LiPo_2S_7V4_JST_PH` | ⏳ Cần đo lại | Kiểm đúng jack `JST-PH 2.0 mm` & đo đồng hồ VOM cực dây Đỏ (`+`) / Đen (`−`) |
-| **`SW3`** | `Switch_Toggle_MTS102_SPDT` | `Micromouse_Modules:Switch_Toggle_MTS102_SPDT` | ⏳ Cần đo lại | Hiện `pitch = 4.70 mm`, khoan `2.20 mm` — kiểm bề rộng × dày lá chân công tắc thật |
+| Ref          | Giá trị / Tên mạch          | Tên Footprint để kiểm trong KiCad 10                 | Trạng thái              | Ghi chú thực tế đã đo                                                                                                                                                |
+| ------------ | --------------------------- | ---------------------------------------------------- | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`U1`**     | `STM32F103C8T6_BluePill`    | `Micromouse_Modules:STM32F103C8T6_BluePill`          | ✅ Khớp sẵn              | `2×20`, `X = 15.24 mm`, `Y = 48.26 mm`, thân `22.8 × 53.0 mm`, `SWD` trên / `USB` dưới                                                                               |
+| **`U2`**     | `HC-05_ZS040_6P`            | `Micromouse_Modules:HC-05_ZS040_6P`                  | ✅ Khớp sẵn              | Header cái đứng `1×6` (`12.7 mm`), phủ `6.5 × 16.5 mm`, mặt sau `EN–VCC–GND–TXD–RXD–STATE`                                                                           |
+| **`U3`**     | `Buck_MP1584EN_Module`      | `Micromouse_Modules:Buck_MP1584EN_Module`            | ✅ Đã cập nhật           | Đã sửa theo số đo: `22.1 × 16.8 mm`, 8 lỗ, `X = 19.36 mm`, `Y_ngoài = 13.74 mm`                                                                                      |
+| **`U4`**     | `IMU_MPU6050_GY521_Module`  | `Micromouse_Modules:IMU_MPU6050_GY521_Module`        | ⏳ Cần đo lại            | Hiện để `1×8` (`17.78 mm`), thân `16.0 × 20.98 mm` — kiểm dài × rộng bo thật                                                                                         |
+| **`U5–U8`**  | `VL53L0X_Module` (×4)       | `Micromouse_Modules:VL53L0X_Module`                  | ✅ Đã cập nhật           | Đã sửa **4+2**: `12.9 × 10.2 mm`; hàng `1×4` (`X=0`: `VIN,GND,SCL,SDA`) + 2 pad lưng (`X=+3.00`: `6:XSHUT`, `5:GPIO1`)                                               |
+| **`U9`**     | `TB6612FNG_Module`          | `Micromouse_Modules:TB6612FNG_Module`                | ✅ Đã cập nhật           | Đã sửa viền bo gọn **`17.2 × 20.3 mm`** (`X = 15.24 mm`, `Y = 17.78 mm`)                                                                                             |
+| **`M1, M3`** | `Motor_Left`, `Motor_Right` | `Micromouse_Modules:Motor_N20_Encoder_UET`           | ✅ Đã cập nhật           | Đã đảo **`2:GND ↔ 5:3V3`** cả trong symbol, footprint & dây `test2.kicad_sch` (`1:M1, 2:GND, 3:C1, 4:C2, 5:3V3, 6:M2`)                                               |
+| **`BT1`**    | `LiPo_2S_7V4_XT30`          | `Connector_AMASS:AMASS_XT30U-M_1x02_P5.0mm_Vertical` | ⏳ Kiểm jack XT30-M thật | Pin Tattu R-Line V1.0 2S 7.4V 550mAh 95C (`XT30U-F`, `31.9 g`, `~61×19×15 mm`, dây `18 AWG`). Đúng cực chuẩn AMASS: `1:GND (−, cạnh vát)`, `2:+7.4V (+, cạnh phẳng)` |
+| **`SW3`**    | `Switch_Toggle_MTS102_SPDT` | `Micromouse_Modules:Switch_Toggle_MTS102_SPDT`       | ⏳ Cần đo lại            | Hiện `pitch = 4.70 mm`, khoan `2.20 mm` — kiểm bề rộng × dày lá chân công tắc thật                                                                                   |
 
 ### Nhóm B — 12 Linh kiện cơ bản (tự tay nhập trong `Tools → Assign Footprints...`)
 
@@ -37,7 +37,7 @@
 
 ---
 
-## Phần 2 — Lưu ý kiểm tra thực tế cho 4 footprint vừa cập nhật
+## Phần 2 — Lưu ý kiểm tra thực tế cho 5 footprint vừa cập nhật
 
 1. **Buck `MP1584EN` (`U3` — `19.36 × 13.74 mm`):**
    - Thư viện đã cập nhật tâm lỗ ngoài đúng **`X = 19.36 mm`**, **`Y_ngoài = 13.74 mm`** (`Y_trong = 8.66 mm`, mỗi góc 2 lỗ `2.54 mm`).
@@ -49,6 +49,14 @@
 4. **`VL53L0X_Module` (`U5–U8` — `12.9 × 10.2 mm`, kiểu 4+2):**
    - Hàng chính `1×4` (`X = 0`): `1: VIN (vuông, 0, 0)`, `2: GND (0, 2.54)`, `3: SCL (0, 5.08)`, `4: SDA (0, 7.62)` cho rào bẻ góc 90°.
    - 2 pad câu dây lưng bo (`X = +3.00`): `6: XSHUT (+3.00, 5.08)` và `5: GPIO1 (+3.00, 7.62)` giúp khớp **6/6** chân symbol và mặt phát laser hướng ra `-X` (`<- LASER`).
+5. **Pin `Tattu R-Line V1.0 2S 7.4V 550mAh 95C` (`BT1` — `XT30U-F`, `31.9 g`):**
+   - Tham khảo: thân `~61 × 19 × 15 mm` (dài hơn K969 `~11 mm`), dây xả `18 AWG` ~`40 mm`, dây cân bằng `JST-XH-3P` ~`25 mm`. Nhớ đo lại kích thước `Dài × Rộng × Cao` thực tế khi xếp PCB Half-Size.
+   - **Cực tính chuẩn AMASS (ngược với `LiPo_2S_7V4_JST_PH` cũ):** **`1 = GND (−, cạnh vát)`**, **`2 = +7.4V (+, cạnh phẳng)`** — đã đảo đúng sẵn trong symbol `LiPo_2S_7V4_XT30`.
+   - 3 lựa chọn footprint `Connector_AMASS` cùng sơ đồ chân `1:− / 2:+` (có thể đổi an toàn trong `Tools → Assign Footprints...` tùy jack đực mua thật):
+     - `Connector_AMASS:AMASS_XT30U-M_1x02_P5.0mm_Vertical` *(mặc định — đứng, `11.2 × 6.2 mm`, lỗ `Ø2.7 mm`, cắm thẳng jack `XT30U-M` hoặc hàn 2 dây mềm `18 AWG`)*
+     - `Connector_AMASS:AMASS_XT30UPB-M_1x02_P5.0mm_Vertical` *(đứng chân kim PCB, lỗ `Ø1.8 mm`)*
+     - `Connector_AMASS:AMASS_XT30PW-M_1x02_P2.50mm_Horizontal` *(ngang 90°, `14.3 × 15.85 mm`, lỗ `Ø1.9 mm`, tâm `5.0 mm` + 2 chốt `Ø1.0 mm`)*
+   - **An toàn `95C` (`~52 A`):** Đo thông mạch VOM kiểm cực trước khi cắm pin lần đầu; sạc `LiPo 2S` (`4.2V/cell`, dòng `≤ 0.55 A`), không xả dưới `7.0V`.
 
 ---
 
@@ -60,3 +68,4 @@
 5. Encoder N20 - Header `1×6`, `pitch = 2.54 mm`, thứ tự **`1:M1, 2:GND, 3:C1, 4:C2, 5:3V3, 6:M2`**
 6. HC-05_ZS040_6P - Header cái đứng `1×6` (`12.7 mm`), phủ `6.5 × 16.5 mm`, mặt sau ghi `EN–VCC–GND–TXD–RXD–STATE`
 7. `VL53L0X_Module` - `1×6` (`12.7 mm`), thân `12.9 × 10.2 mm`, **Hàng chính `1×4` (`X = 0`):** `1: VIN (0, 0)` _(vuông)_ · `2: GND (0, 2.54)` · `3: SCL (0, 5.08)` · `4: SDA (0, 7.62)` — cắm rào bẻ góc `90°`. **2 pad câu dây mềm sau lưng bo (`X = +3.00 mm`):** `6: XSHUT (+3.00, 5.08)` · `5: GPIO1 (+3.00, 7.62)`.
+8. Pin `TATTU R-LINE V1.0 7.4V 550mAh Pin Lipo 95C 2S` — công suất `550mAh`, phích cắm `XT30U-F`, xả liên tục `95C`, trọng lượng `31,9g`, màu tiêu chuẩn.

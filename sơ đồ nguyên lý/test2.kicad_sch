@@ -830,54 +830,85 @@
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "U"
 				(at -7.62 10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
 				(effects
-					(font (size 1.27 1.27))
+					(font
+						(size 1.27 1.27)
+					)
 					(justify left)
 				)
 			)
 			(property "Value" "HC-05_ZS040_6P"
-				(at -7.62 -10.80 0)
+				(at -7.62 -10.8 0)
+				(show_name no)
+				(do_not_autoplace no)
 				(effects
-					(font (size 1.27 1.27))
+					(font
+						(size 1.27 1.27)
+					)
 					(justify left)
 				)
 			)
 			(property "Footprint" "Micromouse_Modules:HC-05_ZS040_6P"
 				(at 0 -13.34 0)
-				(effects
-					(font (size 1.27 1.27))
-				)
+				(show_name no)
+				(do_not_autoplace no)
 				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
 			)
 			(property "Datasheet" "~"
 				(at 0 -15.88 0)
-				(effects
-					(font (size 1.27 1.27))
-				)
+				(show_name no)
+				(do_not_autoplace no)
 				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
 			)
 			(property "Description" "HC-05 ZS-040 Bluetooth SPP Module 6-pin Vertical Female Header Socket (EN, VCC, GND, TXD, RXD, STATE - unplug for competition)"
 				(at 0 -18.42 0)
-				(effects
-					(font (size 1.27 1.27))
-				)
+				(show_name no)
+				(do_not_autoplace no)
 				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
 			)
 			(property "ki_keywords" "HC-05 ZS-040 ZS040 Bluetooth UART SPP 6P"
 				(at 0 0 0)
-				(effects
-					(font (size 1.27 1.27))
-				)
+				(show_name no)
+				(do_not_autoplace no)
 				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
 			)
 			(symbol "HC-05_ZS040_6P_0_1"
 				(rectangle
 					(start -7.62 -8.89)
 					(end 7.62 8.89)
-					(stroke (width 0.254) (type default))
-					(fill (type background))
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
 				)
 			)
 			(symbol "HC-05_ZS040_6P_1_1"
@@ -885,63 +916,112 @@
 					(at -10.16 6.35 0)
 					(length 2.54)
 					(name "EN"
-						(effects (font (size 1.27 1.27)))
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
 					)
 					(number "1"
-						(effects (font (size 1.27 1.27)))
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
 					)
 				)
 				(pin power_in line
 					(at -10.16 3.81 0)
 					(length 2.54)
 					(name "VCC_5V"
-						(effects (font (size 1.27 1.27)))
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
 					)
 					(number "2"
-						(effects (font (size 1.27 1.27)))
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
 					)
 				)
 				(pin power_in line
 					(at -10.16 1.27 0)
 					(length 2.54)
 					(name "GND"
-						(effects (font (size 1.27 1.27)))
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
 					)
 					(number "3"
-						(effects (font (size 1.27 1.27)))
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
 					)
 				)
 				(pin output line
 					(at -10.16 -1.27 0)
 					(length 2.54)
 					(name "TXD"
-						(effects (font (size 1.27 1.27)))
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
 					)
 					(number "4"
-						(effects (font (size 1.27 1.27)))
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
 					)
 				)
 				(pin input line
 					(at -10.16 -3.81 0)
 					(length 2.54)
 					(name "RXD"
-						(effects (font (size 1.27 1.27)))
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
 					)
 					(number "5"
-						(effects (font (size 1.27 1.27)))
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
 					)
 				)
 				(pin output line
 					(at -10.16 -6.35 0)
 					(length 2.54)
 					(name "STATE"
-						(effects (font (size 1.27 1.27)))
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
 					)
 					(number "6"
-						(effects (font (size 1.27 1.27)))
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
 					)
 				)
 			)
+			(embedded_fonts no)
 		)
 		(symbol "Micromouse_Modules:IMU_MPU6050_GY521_Module"
 			(exclude_from_sim no)
@@ -1163,7 +1243,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Micromouse_Modules:LiPo_2S_7V4_JST_PH"
+		(symbol "Micromouse_Modules:LiPo_2S_7V4_XT30"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -1179,7 +1259,7 @@
 					)
 				)
 			)
-			(property "Value" "LiPo_2S_7V4_JST_PH"
+			(property "Value" "LiPo_2S_7V4_XT30"
 				(at 0 -2.54 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1189,7 +1269,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Micromouse_Modules:LiPo_2S_7V4_JST_PH"
+			(property "Footprint" "Connector_AMASS:AMASS_XT30U-M_1x02_P5.0mm_Vertical"
 				(at 0 -5.08 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1211,7 +1291,7 @@
 					)
 				)
 			)
-			(property "Description" "LiPo 2S 7.4V (8.4V max) Battery JST-PH 2-pin Connector"
+			(property "Description" "Tattu R-Line V1.0 2S 7.4V (8.4V max) 550mAh 95C LiPo - XT30-M mate for XT30U-F (1:GND/- chamfered, 2:+7.4V/+ flat)"
 				(at 0 -10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1222,7 +1302,7 @@
 					)
 				)
 			)
-			(symbol "LiPo_2S_7V4_JST_PH_0_1"
+			(symbol "LiPo_2S_7V4_XT30_0_1"
 				(rectangle
 					(start -5.08 -3.81)
 					(end 5.08 3.81)
@@ -1235,11 +1315,11 @@
 					)
 				)
 			)
-			(symbol "LiPo_2S_7V4_JST_PH_1_1"
+			(symbol "LiPo_2S_7V4_XT30_1_1"
 				(pin passive line
-					(at 7.62 1.27 180)
+					(at 7.62 -1.27 180)
 					(length 2.54)
-					(name "+7.4V"
+					(name "GND"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1255,9 +1335,9 @@
 					)
 				)
 				(pin passive line
-					(at 7.62 -1.27 180)
+					(at 7.62 1.27 180)
 					(length 2.54)
-					(name "GND"
+					(name "+7.4V"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3680,6 +3760,10 @@
 		(uuid "3b38827d-bd8f-4f3f-9709-71dbd085718e")
 	)
 	(no_connect
+		(at 54.61 90.17)
+		(uuid "51219bdb-a5f8-47d9-9a09-55c1a92b9b9a")
+	)
+	(no_connect
 		(at 134.62 81.28)
 		(uuid "67a3e261-7944-4d31-94d4-4d58247295ef")
 	)
@@ -3702,6 +3786,10 @@
 	(no_connect
 		(at 160.02 99.06)
 		(uuid "95032629-40c7-42f6-b5fb-905ef8ce172c")
+	)
+	(no_connect
+		(at 54.61 102.87)
+		(uuid "951365e4-f94c-4c61-b905-48d852e1f020")
 	)
 	(no_connect
 		(at 160.02 104.14)
@@ -3905,26 +3993,6 @@
 	)
 	(wire
 		(pts
-			(xy 234.95 100.33) (xy 234.95 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ec2783ee-c54e-42bb-968c-28a0eceffaad")
-	)
-	(wire
-		(pts
-			(xy 231.14 107.95) (xy 234.95 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "35f761c4-6571-45c8-bf0a-913e3dbb2364")
-	)
-	(wire
-		(pts
 			(xy 160.02 114.3) (xy 184.15 114.3)
 		)
 		(stroke
@@ -4015,26 +4083,6 @@
 	)
 	(wire
 		(pts
-			(xy 233.68 127) (xy 233.68 138.43)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4a8dd8b7-f02d-4636-8cc8-9866711cce52")
-	)
-	(wire
-		(pts
-			(xy 233.68 138.43) (xy 240.03 138.43)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ec76da51-c1b9-4395-a83e-94cd05804757")
-	)
-	(wire
-		(pts
 			(xy 224.79 38.1) (xy 231.14 38.1)
 		)
 		(stroke
@@ -4082,6 +4130,16 @@
 			(type default)
 		)
 		(uuid "3537bc9f-f234-46d5-95e1-579129f7e4ae")
+	)
+	(wire
+		(pts
+			(xy 231.14 107.95) (xy 234.95 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "35f761c4-6571-45c8-bf0a-913e3dbb2364")
 	)
 	(wire
 		(pts
@@ -4145,6 +4203,16 @@
 	)
 	(wire
 		(pts
+			(xy 240.03 110.49) (xy 240.03 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4207cdf2-7c67-4ed7-a9d0-17dfcafa7093")
+	)
+	(wire
+		(pts
 			(xy 52.07 63.5) (xy 52.07 68.58)
 		)
 		(stroke
@@ -4192,6 +4260,16 @@
 			(type default)
 		)
 		(uuid "485bf775-a3cb-402b-b9bd-92fbe1456b32")
+	)
+	(wire
+		(pts
+			(xy 233.68 127) (xy 233.68 138.43)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4a8dd8b7-f02d-4636-8cc8-9866711cce52")
 	)
 	(wire
 		(pts
@@ -4785,26 +4863,6 @@
 	)
 	(wire
 		(pts
-			(xy 240.03 119.38) (xy 248.92 119.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d77c4a86-ca07-44cc-b5c7-8e1f64d8af34")
-	)
-	(wire
-		(pts
-			(xy 240.03 110.49) (xy 240.03 119.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4207cdf2-7c67-4ed7-a9d0-17dfcafa7093")
-	)
-	(wire
-		(pts
 			(xy 236.22 110.49) (xy 240.03 110.49)
 		)
 		(stroke
@@ -4812,6 +4870,16 @@
 			(type default)
 		)
 		(uuid "d706c010-8235-4141-9aa2-3d8a13339902")
+	)
+	(wire
+		(pts
+			(xy 240.03 119.38) (xy 248.92 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d77c4a86-ca07-44cc-b5c7-8e1f64d8af34")
 	)
 	(wire
 		(pts
@@ -4912,6 +4980,26 @@
 			(type default)
 		)
 		(uuid "ec145ce4-4749-491c-aa9f-9a4e71a92767")
+	)
+	(wire
+		(pts
+			(xy 234.95 100.33) (xy 234.95 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ec2783ee-c54e-42bb-968c-28a0eceffaad")
+	)
+	(wire
+		(pts
+			(xy 233.68 138.43) (xy 240.03 138.43)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ec76da51-c1b9-4395-a83e-94cd05804757")
 	)
 	(wire
 		(pts
@@ -7118,7 +7206,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Micromouse_Modules:LiPo_2S_7V4_JST_PH")
+		(lib_id "Micromouse_Modules:LiPo_2S_7V4_XT30")
 		(at 33.02 34.29 0)
 		(unit 1)
 		(body_style 1)
@@ -7139,7 +7227,7 @@
 				)
 			)
 		)
-		(property "Value" "LiPo_2S_7V4_JST_PH"
+		(property "Value" "LiPo_2S_7V4_XT30"
 			(at 33.02 27.94 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7149,7 +7237,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Micromouse_Modules:LiPo_2S_7V4_JST_PH"
+		(property "Footprint" "Connector_AMASS:AMASS_XT30U-M_1x02_P5.0mm_Vertical"
 			(at 33.02 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -7171,7 +7259,7 @@
 				)
 			)
 		)
-		(property "Description" "LiPo 2S 7.4V (8.4V max) Battery JST-PH 2-pin Connector"
+		(property "Description" "Tattu R-Line V1.0 2S 7.4V (8.4V max) 550mAh 95C LiPo - XT30-M mate for XT30U-F (1:GND/- chamfered, 2:+7.4V/+ flat)"
 			(at 33.02 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -11633,14 +11721,6 @@
 				)
 			)
 		)
-	)
-	(no_connect
-		(at 54.61 90.17)
-		(uuid "51219bdb-a5f8-47d9-9a09-55c1a92b9b9a")
-	)
-	(no_connect
-		(at 54.61 102.87)
-		(uuid "951365e4-f94c-4c61-b905-48d852e1f020")
 	)
 	(sheet_instances
 		(path "/"

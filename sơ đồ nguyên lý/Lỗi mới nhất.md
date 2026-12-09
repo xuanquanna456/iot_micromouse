@@ -21,22 +21,24 @@
   - Thêm **1 IC LDO 3.3V rời Low-Dropout** trên mạch carrier lấy nguồn từ `+5V` tạo rail **`+3V3_EXT`** nuôi toàn bộ ngoại vi (`U5–U8`, `M1.5`, `M3.5`, `U9.2`, pull-up): chọn **`AP2114HA-3.3`** (SOT-223, `1A`, $V_{DO} \approx 0.45\text{ V}$, $\theta_{JA} \approx 90\ ^\circ\text{C/W}$ → tại `150 mA`: $P = 0.255\text{ W}$, $T_J \approx 58\ ^\circ\text{C}$) hoặc **`MCP1825S-3302E`** (kèm tụ `10 µF` X7R vào / `22 µF` X7R ra). *(Tránh dùng `AMS1117-3.3` nếu rail `+5V` có khả năng tụt dưới `4.6V` vì $V_{DO} = 1.1\text{–}1.3\text{ V}$).*
   - **Tuyệt đối tách rời `+3V3_EXT` khỏi `U1.18/40 (+3V3_MCU)`** (và **không nối `U1.1 VBAT` vào `+3V3_EXT`** vì nhiều bo Blue Pill nối nội `VBAT` với `3V3_MCU`) để tránh chập 2 ngõ ra LDO. Khi đó LDO Blue Pill chỉ nuôi STM32 (`~45 mA`, $P \approx 0.064\text{ W}$, $T_J \approx 51\ ^\circ\text{C}$).
 
-### 1.2 Xung đột nguồn USB ↔ Buck `U3`, Back-feed qua body diode `MP1584EN` vào `/VBAT_SW`, vi phạm Inrush USB và Back-powering tín hiệu
-- **Designators:** `U1` (pin 38 `5V`, pin 26 `PA9`, pin 27 `PA10`), `U3` (`OUT+`/`IN+`), `C1` (`330µF`), `C3` (`330µF`), `U9` (`VM`), `U2` (`HC-05`).
-- **Nets:** `+5V`, `/VBAT_SW`, `/MCU_TX`, `/MCU_RX`.
+### 1.2 Rủi ro quá tải & rò ngược nguồn (Back-powering) khi nạp/debug bằng ST-Link V2 và thiếu Jumper cô lập nguồn
+- **Designators:** `U1` (pin 18, 40 `3V3`, pin 38 `5V`, pin 26 `PA9`, pin 27 `PA10`), `U3` (`OUT+`), `C1` (`330µF`), `U2` (`HC-05`), `U4` (`GY-521`), `U5–U8` (`VL53L0X`), `U9` (`VM`).
+- **Nets:** `+3V3`, `+5V`, `/VBAT_SW`, `/MCU_TX`, `/MCU_RX`, `/I2C_SCL`, `/I2C_SDA`, `/XSHUT_1..4`.
 - **Ước lượng định lượng:**
-  - Cắm Micro-USB vào Blue Pill khi `SW3` **OFF**: `VBUS` nạp thẳng `C1 = 330 µF` (+ tụ module $\approx 380\ \mu\text{F}$, **gấp 38× giới hạn `10 µF`** chuẩn USB 2.0 → xung inrush `5–15 A` làm sập cổng USB laptop), đồng thời cấp ngược vào `U3.3 (OUT+)` → chảy ngược qua cuộn cảm & body diode high-side MOSFET nội của `MP1584EN` đẩy `~4.3 V` ra `/VBAT_SW`, nạp tiếp `C3 = 330 µF` (tổng tải dung trên USB **`~710 µF`**) và bơm nguồn vào `U9.1 (VM)`!
-  - Cắm USB khi `SW3` **ON**: `U3` (`5.0–5.2 V`) đấu song song trực tiếp với cổng USB PC (đẩy dòng ngược vào laptop nếu `V_Buck > V_USB`).
-  - Nạp bằng **ST-Link `3.3V`** khi `SW3` **OFF** (`+5V = 0 V`): `PA9 (TX)` idle HIGH `3.3V` đẩy dòng ngược qua diode ESD vào `U2.5 (RXD)` (có thể vượt giới hạn `25 mA` của GPIO STM32).
-  - Thiếu jumper cô lập khi bring-up: biến trở `MP1584EN` xuất xưởng thường ở `7–12 V`, bật `SW3` lần đầu sẽ đốt sạch toàn mạch nếu nối cứng `U3.3 → +5V`.
-- **Phương án sửa (Kiến trúc thống nhất đã kiểm chứng ở cả 4 chế độ chạy/debug):**
-  1. Đặt **Jumper `JP_5V`** (header `1×2` ≥ 3A + shunt) ngay sau tụ lọc đầu ra `U3` (`C1` giảm xuống **`47–100 µF / 16V Low-ESR`**) → rail **`+5V` (`5.00 V` sạch)**. Rút `JP_5V` khi chỉnh áp `U3` lần đầu.
-  2. Đặt **1 diode Schottky `D_BP` (`SS14` hoặc `SS34`) ngay trước chân `U1.38 (5V)`** (Anode ở `+5V`, Cathode ở `U1.38`):
-     - Chạy pin: `U1.38 ≈ 4.72 V` (chỉ nuôi riêng STM32 `~45 mA`), `+5V` giữ nguyên `5.00 V` cho LDO `+3V3_EXT`, `U4`, `U2`.
-     - Cắm USB lúc `SW3` OFF: `D_BP` khóa ngược **chặn 100%** dòng sang `C1/U3/C3/U9`, cổng USB chỉ thấy tụ nội Blue Pill (`< 10 µF`, đạt chuẩn USB 2.0).
-     - Debug trên bàn (bật `SW3` ON, **rút `JP_VM`**, cắm USB hoặc ST-Link **3 dây `SWDIO/SWCLK/GND`** không nối `3.3V`): vì `4.72 V < V_USB (4.85–5.1 V)` nên `D_BP` tự khóa, **0 xung đột giữa `U3` và USB PC**, toàn bộ cảm biến/IMU/Bluetooth chạy đủ để debug an toàn!
-  3. Thêm **Jumper `JP_VM`** (header `1×2` ≥ 3A) giữa `/VBAT_SW` và `U9.1 (VM)` để cô lập động cơ khi debug trên bàn.
-  4. Thêm trở nối tiếp **`470 Ω – 1 kΩ` (0805)** trên `/MCU_TX` và `/MCU_RX` (giới hạn dòng back-power $\le 2.7\text{ mA}$, $RC \approx 20\text{ ns} \ll T_{\text{bit}} = 8.68\ \mu\text{s}$ ở 115200 bps).
+  - Nếu **chỉ nạp/debug bằng ST-Link V2** (không cắm cổng Type-C vào Blue Pill) thì rủi ro xung đột `USB VBUS ↔ Buck` và inrush `660 µF` lên cổng USB laptop sẽ **không xảy ra trong sử dụng bình thường**.
+  - Tuy nhiên, **dùng ST-Link V2 vẫn có 2 bẫy nguồn/back-powering rất dễ gặp** trên sơ đồ hiện tại (cộng thêm rủi ro khi bring-up):
+    1. **Nếu cắm đủ 4 dây ST-Link (có dây `3.3V`) lúc `SW3` TẮT (`+5V = 0V`):**
+       - **Quá tải ST-Link V2:** Cục ST-Link V2 USB vỏ nhôm phổ thông chỉ cấp được **`~100–150 mA`** ở chân `3.3V`, trong khi `+3V3` hiện đang kéo theo cả `4× VL53L0X + GY-521 + 2× Encoder` (`155–270 mA`) → dễ sụt áp, lỗi nạp hoặc nóng/chết LDO trong ST-Link.
+       - **Rò ngược sang `+5V` và chân tín hiệu:** Dòng rò ngược qua body diode của LDO trên Blue Pill từ `3V3` ra `U1.38 (5V)` sẽ đẩy `~2.5–2.7 V` lơ lửng sang `C1 (330 µF)`, `U2 (HC-05)` và `U3`; đồng thời `PA9 (TX)` ở mức HIGH `3.3 V` đẩy dòng ngược qua diode ESD vào `U2.5 (RXD)` khi HC-05 chưa có nguồn `5V` (và nếu đã chuyển `U4 GY-521` sang `+5V`, GY-521 mất nguồn sẽ kéo sụp bus `I2C`).
+    2. **Nếu cắm đủ 4 dây ST-Link (có dây `3.3V`) lúc `SW3` BẬT:** Chân `3.3V` của ST-Link V2 **đấu song song trực tiếp với LDO `3.3V` trên Blue Pill** → 2 LDO tranh chấp nguồn với nhau.
+    3. **Thiếu jumper cô lập khi bring-up:** Biến trở `MP1584EN` xuất xưởng thường ở `7–12 V`, bật `SW3` lần đầu trước khi chỉnh áp sẽ đốt sạch toàn mạch nếu nối cứng `U3.3 → +5V`.
+- **Phương án sửa & cách dùng ST-Link V2 chuẩn nhất:**
+  - **Thao tác nạp/debug an toàn nhất:** Rút jumper **`JP_VM`** (ngắt nguồn động cơ) → bật **`SW3`** để mạch tự nuôi bằng pin/nguồn ngoài → **chỉ cắm 3 dây từ ST-Link V2: `SWDIO`, `SWCLK`, `GND`** (bỏ dây `3.3V`).
+  - **Trên schematic vẫn nên giữ/bổ sung 4 hạng mục sau:**
+    1. **`JP_5V` & `JP_VM`** (header `1×2` ≥ 3A + shunt): `JP_5V` đặt sau tụ lọc đầu ra `U3` (`C1` giảm xuống **`47–100 µF / 16V Low-ESR`**) để chỉnh `MP1584EN` đúng `5.00 V` trước khi đóng tải; `JP_VM` đặt giữa `/VBAT_SW` và `U9.1 (VM)` để cô lập động cơ khi debug trên bàn.
+    2. **LDO `3.3V` ngoài (`+3V3_EXT`) tách khỏi `U1.3V3`** (liên kết mục `1.1`): vừa giải quyết quá nhiệt LDO Blue Pill khi chạy mê cung, vừa giúp nếu lỡ nạp bằng `3.3V` ST-Link lúc tắt `SW3` thì ST-Link chỉ phải nuôi riêng chip STM32 (`~45 mA`), không bị quá tải.
+    3. **Trở nối tiếp `470 Ω – 1 kΩ` (0805) trên `/MCU_TX`, `/MCU_RX`** (và `1 kΩ` trên `/XSHUT_1..4`) để chặn back-powering vào `U2`/`U5–U8` (giới hạn dòng sự cố $\le 2.7\text{ mA}$, $RC \approx 20\text{ ns} \ll T_{\text{bit}} = 8.68\ \mu\text{s}$ ở 115200 bps).
+    4. **1 diode Schottky `D_BP` (`SS14`/`SS34`) ngay trước `U1.38 (5V)`** (Anode tại `+5V`, Cathode tại `U1.38`): rất rẻ và gọn, vừa chặn rò ngược `3.3V → 5V` khi nạp ST-Link lúc tắt pin, vừa phòng an toàn nếu sau này có ai lỡ cắm cáp Type-C vào Blue Pill.
 
 ### 1.3 Không có bảo vệ quá dòng (Fuse) & chống ngược cực cho pin LiPo 2S **95C**
 - **Designators:** `BT1`, `SW3`, `C3`, `C4`, `U3`, `U9`.

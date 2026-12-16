@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "Micromouse_Custom")(type "KiCad")(uri "${KIPRJMOD}/libs/Micromouse_Custom.pretty")(options "")(descr "Custom and upgraded KiCad 10 footprints with 3D STEP models for Half-Size Micromouse (STM32F405RGT6)"))
+)

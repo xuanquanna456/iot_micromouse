@@ -3,7 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "Everlight PT26-51B/TR8 940nm side-looking SMD phototransistor (3.2x1.6x2.51mm, 1.6mm spherical lens pointing -Y). Pin 1=Emitter, Pin 2=Collector (green paint mark). Pad gap 1.80mm, pad 1.00x1.40mm per Everlight DTT-026-269.")
+	(descr "Everlight PT26-51B/TR8 940nm side-looking SMD phototransistor (3.0x1.6x2.60mm, 1.6mm spherical lens pointing -Y). Pin 1=Emitter (E, Left), Pin 2=Collector (C, Right, Green Paint bar). Pad 0.90x1.40mm, inner gap 1.60mm (centers +-1.25mm) per Everlight DPT-0000077 Rev.4.")
 	(tags "Everlight PT26-51B phototransistor side-looking 940nm SMD")
 	(property "Reference" "REF**"
 		(at 0 -3.0 0)
@@ -50,8 +50,8 @@
 	(attr smd)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
-		(start -1.6 0.9)
-		(end 1.6 0.9)
+		(start -1.5 0.9)
+		(end 1.5 0.9)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -133,8 +133,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start -1.6 -0.53)
-		(end 1.6 -0.53)
+		(start -1.5 -0.53)
+		(end 1.5 -0.53)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -142,8 +142,8 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start 1.6 -0.53)
-		(end 1.6 0.53)
+		(start 1.5 -0.53)
+		(end 1.5 0.53)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -151,8 +151,8 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start 1.6 0.53)
-		(end -1.6 0.53)
+		(start 1.5 0.53)
+		(end -1.5 0.53)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -160,8 +160,8 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start -1.6 0.53)
-		(end -1.6 -0.53)
+		(start -1.5 0.53)
+		(end -1.5 -0.53)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -197,7 +197,7 @@
 		(layer "F.Fab")
 	)
 	(fp_text user "E"
-		(at -1.4 0 0)
+		(at -1.25 0 0)
 		(layer "F.Fab")
 		(effects
 			(font
@@ -207,7 +207,7 @@
 		)
 	)
 	(fp_text user "C"
-		(at 1.4 0 0)
+		(at 1.25 0 0)
 		(layer "F.Fab")
 		(effects
 			(font
@@ -263,14 +263,14 @@
 		(layer "F.CrtYd")
 	)
 	(pad "1" smd roundrect
-		(at -1.4 0)
-		(size 1.0 1.4)
+		(at -1.25 0)
+		(size 0.9 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.15)
 	)
 	(pad "2" smd roundrect
-		(at 1.4 0)
-		(size 1.0 1.4)
+		(at 1.25 0)
+		(size 0.9 1.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.15)
 	)

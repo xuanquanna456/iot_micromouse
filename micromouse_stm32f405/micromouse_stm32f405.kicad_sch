@@ -456,6 +456,158 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Device:Fuse"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "F"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Fuse"
+				(at -1.905 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Fuse"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "fuse"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "*Fuse*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Fuse_0_1"
+				(rectangle
+					(start -0.762 -2.54)
+					(end 0.762 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Fuse_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:LED"
 			(pin_numbers
 				(hide yes)
@@ -5670,7 +5822,7 @@
 					)
 				)
 			)
-			(property "Description" "Everlight 940nm 20deg Side-Looking Infrared LED, 1=Cathode, 2=Anode, SMD 3.2x1.6x2.6mm (LCSC C55975). PRE-FAB CHECK: verify pad dims & polarity mark against LCSC C55975 PDF before Gerbers."
+			(property "Description" "Everlight 940nm 20deg Side-Looking Infrared LED, 1=Anode, 2=Cathode (Green Paint), SMD 3.0x1.6x2.60mm (LCSC C55975, verified vs DIR-0000251 Rev.4)."
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -5703,7 +5855,7 @@
 					)
 				)
 			)
-			(property "Sim.Pins" "1=K 2=A"
+			(property "Sim.Pins" "1=A 2=K"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -5800,9 +5952,9 @@
 			)
 			(symbol "IR26-51C/L110/TR8_1_1"
 				(pin passive line
-					(at -3.81 0 0)
+					(at 3.81 0 180)
 					(length 2.54)
-					(name "K"
+					(name "A"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -5818,9 +5970,9 @@
 					)
 				)
 				(pin passive line
-					(at 3.81 0 180)
+					(at -3.81 0 0)
 					(length 2.54)
-					(name "A"
+					(name "K"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -7521,7 +7673,7 @@
 					)
 				)
 			)
-			(property "Description" "Everlight 940nm Side-Looking NPN Phototransistor, Black Lens, 1=Emitter, 2=Collector (Green Paint Mark), SMD 3.2x1.6x2.51mm (LCSC C55976). PRE-FAB CHECK: verify pad dims & polarity against LCSC C55976 PDF before Gerbers."
+			(property "Description" "Everlight 940nm Side-Looking NPN Phototransistor, Black Lens, SMD 3.0x1.6x2.60mm (LCSC C55976, verified vs DPT-0000077 Rev.4: 1=Emitter, 2=Collector)."
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -8740,7 +8892,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://www.lcsc.com/product-detail/C25335.html"
+			(property "Datasheet" "https://www.lcsc.com/datasheet/C5127778.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -8762,7 +8914,7 @@
 					)
 				)
 			)
-			(property "MPN" "1206W4F200LT5E"
+			(property "MPN" "HoLRT1206-1W-200mR-1%"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -8773,7 +8925,7 @@
 					)
 				)
 			)
-			(property "LCSC" "C25335"
+			(property "LCSC" "C5127778"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -11344,7 +11496,7 @@
 		(at 41.91 21.59)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "2b27461f-4494-420d-ad21-fc51b7fdaa8a")
+		(uuid "27ce7985-8073-41e9-9bf2-1f9dde199a3c")
 	)
 	(junction
 		(at 314.96 74.93)
@@ -12728,16 +12880,6 @@
 	)
 	(wire
 		(pts
-			(xy 16.51 21.59) (xy 41.91 21.59)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "65391558-6900-4453-bc3f-dcb2323e42d6")
-	)
-	(wire
-		(pts
 			(xy 377.19 134.62) (xy 389.89 134.62)
 		)
 		(stroke
@@ -13125,6 +13267,16 @@
 			(type default)
 		)
 		(uuid "8a1121be-171d-4bb1-b93b-55d8bf989bd0")
+	)
+	(wire
+		(pts
+			(xy 34.29 21.59) (xy 41.91 21.59)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8c725686-c6d8-4193-b22b-c59785f40706")
 	)
 	(wire
 		(pts
@@ -14118,6 +14270,16 @@
 	)
 	(wire
 		(pts
+			(xy 16.51 21.59) (xy 26.67 21.59)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f2949044-11c8-4583-9288-bd16db9e1ef9")
+	)
+	(wire
+		(pts
 			(xy 389.89 153.67) (xy 340.36 153.67)
 		)
 		(stroke
@@ -14987,7 +15149,7 @@
 		(uuid "ae4a88fb-0139-4ec6-af1a-f3caae03f900")
 	)
 	(label "DRV_AISEN"
-		(at 72.39 123.19 0)
+		(at 71.12 123.19 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -18158,7 +18320,7 @@
 				)
 			)
 		)
-		(property "Description" "Everlight 940nm 20deg Side-Looking Infrared LED, 1=Cathode, 2=Anode, SMD 3.2x1.6x2.6mm (LCSC C55975). PRE-FAB CHECK: verify pad dims & polarity mark against LCSC C55975 PDF before Gerbers."
+		(property "Description" "Everlight 940nm 20deg Side-Looking Infrared LED, 1=Anode, 2=Cathode (Green Paint), SMD 3.0x1.6x2.60mm (LCSC C55975, verified vs DIR-0000251 Rev.4)."
 			(at 116.84 238.76 0)
 			(hide yes)
 			(show_name no)
@@ -18191,7 +18353,7 @@
 				)
 			)
 		)
-		(property "Sim.Pins" "1=K 2=A"
+		(property "Sim.Pins" "1=A 2=K"
 			(at 116.84 238.76 0)
 			(hide yes)
 			(show_name no)
@@ -19107,7 +19269,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10C200JB8NNNC"
+		(property "MPN" "CL10C100JB8NNNC"
 			(at 165.1 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -19118,7 +19280,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1648"
+		(property "LCSC" "C1634"
 			(at 165.1 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -20167,7 +20329,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "4a3ab5d4-0d9f-4a41-b16d-30ce5cd0d066")
 		(property "Reference" "R13"
 			(at 67.31 163.8299 0)
@@ -20367,7 +20528,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 72.39 130.81 0)
+		(at 71.12 130.81 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -20378,7 +20539,7 @@
 		(fields_autoplaced yes)
 		(uuid "4d441405-d4ee-431a-a922-d9461249787a")
 		(property "Reference" "#PWR040"
-			(at 72.39 137.16 0)
+			(at 71.12 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20389,7 +20550,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 72.39 135.89 0)
+			(at 71.12 135.89 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20399,7 +20560,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 72.39 130.81 0)
+			(at 71.12 130.81 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20410,7 +20571,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 72.39 130.81 0)
+			(at 71.12 130.81 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20421,7 +20582,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 72.39 130.81 0)
+			(at 71.12 130.81 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21421,7 +21582,7 @@
 				)
 			)
 		)
-		(property "Description" "Everlight 940nm 20deg Side-Looking Infrared LED, 1=Cathode, 2=Anode, SMD 3.2x1.6x2.6mm (LCSC C55975). PRE-FAB CHECK: verify pad dims & polarity mark against LCSC C55975 PDF before Gerbers."
+		(property "Description" "Everlight 940nm 20deg Side-Looking Infrared LED, 1=Anode, 2=Cathode (Green Paint), SMD 3.0x1.6x2.60mm (LCSC C55975, verified vs DIR-0000251 Rev.4)."
 			(at 53.34 238.76 0)
 			(hide yes)
 			(show_name no)
@@ -21454,7 +21615,7 @@
 				)
 			)
 		)
-		(property "Sim.Pins" "1=K 2=A"
+		(property "Sim.Pins" "1=A 2=K"
 			(at 53.34 238.76 0)
 			(hide yes)
 			(show_name no)
@@ -22696,7 +22857,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0.20"
+		(property "Value" "0.20 1W"
 			(at 86.36 128.2699 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22718,7 +22879,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C25335.html"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C5127778.pdf"
 			(at 83.82 127 0)
 			(hide yes)
 			(show_name no)
@@ -22740,7 +22901,7 @@
 				)
 			)
 		)
-		(property "MPN" "1206W4F200LT5E"
+		(property "MPN" "HoLRT1206-1W-200mR-1%"
 			(at 83.82 127 0)
 			(hide yes)
 			(show_name no)
@@ -22751,7 +22912,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25335"
+		(property "LCSC" "C5127778"
 			(at 83.82 127 0)
 			(hide yes)
 			(show_name no)
@@ -24932,7 +25093,7 @@
 				)
 			)
 		)
-		(property "Description" "Everlight 940nm Side-Looking NPN Phototransistor, Black Lens, 1=Emitter, 2=Collector (Green Paint Mark), SMD 3.2x1.6x2.51mm (LCSC C55976). PRE-FAB CHECK: verify pad dims & polarity against LCSC C55976 PDF before Gerbers."
+		(property "Description" "Everlight 940nm Side-Looking NPN Phototransistor, Black Lens, SMD 3.0x1.6x2.60mm (LCSC C55976, verified vs DPT-0000077 Rev.4: 1=Emitter, 2=Collector)."
 			(at 29.21 198.12 0)
 			(hide yes)
 			(show_name no)
@@ -26612,7 +26773,7 @@
 				)
 			)
 		)
-		(property "Description" "Everlight 940nm Side-Looking NPN Phototransistor, Black Lens, 1=Emitter, 2=Collector (Green Paint Mark), SMD 3.2x1.6x2.51mm (LCSC C55976). PRE-FAB CHECK: verify pad dims & polarity against LCSC C55976 PDF before Gerbers."
+		(property "Description" "Everlight 940nm Side-Looking NPN Phototransistor, Black Lens, SMD 3.0x1.6x2.60mm (LCSC C55976, verified vs DPT-0000077 Rev.4: 1=Emitter, 2=Collector)."
 			(at 34.29 270.51 0)
 			(hide yes)
 			(show_name no)
@@ -27128,7 +27289,7 @@
 				)
 			)
 		)
-		(property "Description" "Everlight 940nm 20deg Side-Looking Infrared LED, 1=Cathode, 2=Anode, SMD 3.2x1.6x2.6mm (LCSC C55975). PRE-FAB CHECK: verify pad dims & polarity mark against LCSC C55975 PDF before Gerbers."
+		(property "Description" "Everlight 940nm 20deg Side-Looking Infrared LED, 1=Anode, 2=Cathode (Green Paint), SMD 3.0x1.6x2.60mm (LCSC C55975, verified vs DIR-0000251 Rev.4)."
 			(at 53.34 168.91 0)
 			(hide yes)
 			(show_name no)
@@ -27161,7 +27322,7 @@
 				)
 			)
 		)
-		(property "Sim.Pins" "1=K 2=A"
+		(property "Sim.Pins" "1=A 2=K"
 			(at 53.34 168.91 0)
 			(hide yes)
 			(show_name no)
@@ -27965,7 +28126,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10C200JB8NNNC"
+		(property "MPN" "CL10C100JB8NNNC"
 			(at 176.53 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -27976,7 +28137,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1648"
+		(property "LCSC" "C1634"
 			(at 176.53 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -33049,7 +33210,7 @@
 				)
 			)
 		)
-		(property "Description" "Everlight 940nm 20deg Side-Looking Infrared LED, 1=Cathode, 2=Anode, SMD 3.2x1.6x2.6mm (LCSC C55975). PRE-FAB CHECK: verify pad dims & polarity mark against LCSC C55975 PDF before Gerbers."
+		(property "Description" "Everlight 940nm 20deg Side-Looking Infrared LED, 1=Anode, 2=Cathode (Green Paint), SMD 3.0x1.6x2.60mm (LCSC C55975, verified vs DIR-0000251 Rev.4)."
 			(at 116.84 168.91 0)
 			(hide yes)
 			(show_name no)
@@ -33082,7 +33243,7 @@
 				)
 			)
 		)
-		(property "Sim.Pins" "1=K 2=A"
+		(property "Sim.Pins" "1=A 2=K"
 			(at 116.84 168.91 0)
 			(hide yes)
 			(show_name no)
@@ -33162,7 +33323,7 @@
 				)
 			)
 		)
-		(property "Description" "Everlight 940nm Side-Looking NPN Phototransistor, Black Lens, 1=Emitter, 2=Collector (Green Paint Mark), SMD 3.2x1.6x2.51mm (LCSC C55976). PRE-FAB CHECK: verify pad dims & polarity against LCSC C55976 PDF before Gerbers."
+		(property "Description" "Everlight 940nm Side-Looking NPN Phototransistor, Black Lens, SMD 3.0x1.6x2.60mm (LCSC C55976, verified vs DPT-0000077 Rev.4: 1=Emitter, 2=Collector)."
 			(at 92.71 198.12 0)
 			(hide yes)
 			(show_name no)
@@ -33290,7 +33451,7 @@
 	)
 	(symbol
 		(lib_id "Micromouse_Custom:R_1206_0R20_Shunt")
-		(at 72.39 127 0)
+		(at 71.12 127 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -33301,7 +33462,7 @@
 		(fields_autoplaced yes)
 		(uuid "e7d0cf22-75ae-4138-8380-6b9c51bd064b")
 		(property "Reference" "R9"
-			(at 74.93 125.7299 0)
+			(at 73.66 125.7299 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -33311,8 +33472,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0.20"
-			(at 74.93 128.2699 0)
+		(property "Value" "0.20 1W"
+			(at 73.66 128.2699 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -33323,7 +33484,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
-			(at 70.612 127 90)
+			(at 69.342 127 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -33333,8 +33494,8 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C25335.html"
-			(at 72.39 127 0)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C5127778.pdf"
+			(at 71.12 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -33345,7 +33506,7 @@
 			)
 		)
 		(property "Description" "Resistor (LCSC C25335, MPN 1206W4F200LT5E)"
-			(at 72.39 127 0)
+			(at 71.12 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -33355,8 +33516,8 @@
 				)
 			)
 		)
-		(property "MPN" "1206W4F200LT5E"
-			(at 72.39 127 0)
+		(property "MPN" "HoLRT1206-1W-200mR-1%"
+			(at 71.12 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -33366,8 +33527,8 @@
 				)
 			)
 		)
-		(property "LCSC" "C25335"
-			(at 72.39 127 0)
+		(property "LCSC" "C5127778"
+			(at 71.12 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34214,7 +34375,7 @@
 				)
 			)
 		)
-		(property "Description" "Everlight 940nm Side-Looking NPN Phototransistor, Black Lens, 1=Emitter, 2=Collector (Green Paint Mark), SMD 3.2x1.6x2.51mm (LCSC C55976). PRE-FAB CHECK: verify pad dims & polarity against LCSC C55976 PDF before Gerbers."
+		(property "Description" "Everlight 940nm Side-Looking NPN Phototransistor, Black Lens, SMD 3.0x1.6x2.60mm (LCSC C55976, verified vs DPT-0000077 Rev.4: 1=Emitter, 2=Collector)."
 			(at 97.79 270.51 0)
 			(hide yes)
 			(show_name no)
@@ -34976,6 +35137,97 @@
 			(project "micromouse_stm32f405"
 				(path "/c8f2b410-405f-4a2b-9c3d-1e5a6b7c8d90"
 					(reference "R33")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:Fuse")
+		(at 30.48 21.59 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "fba7be77-1f17-45a4-b44b-20017cd0ee48")
+		(property "Reference" "F1"
+			(at 30.48 15.24 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "4A_Fast_1206"
+			(at 30.48 17.78 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Fuse:Fuse_1206_3216Metric"
+			(at 30.48 23.368 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C187596.pdf"
+			(at 30.48 21.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Fuse"
+			(at 30.48 21.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C187596"
+			(at 30.48 21.59 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "35e5abfa-b5f6-43cb-8fdb-bf8c448c60a7")
+		)
+		(pin "1"
+			(uuid "51f339ef-0529-4c24-8de0-cca30ee7befd")
+		)
+		(instances
+			(project "micromouse_stm32f405"
+				(path "/c8f2b410-405f-4a2b-9c3d-1e5a6b7c8d90"
+					(reference "F1")
 					(unit 1)
 				)
 			)

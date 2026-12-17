@@ -2,7 +2,7 @@
 	(version 20260306)
 	(generator "eeschema")
 	(generator_version "10.0")
-	(uuid "0d19cf12-4bf3-4672-b888-d05350e6a14e")
+	(uuid "a09ae3bb-26bf-4e11-bb77-8a29bdf8656a")
 	(paper "A4")
 	(lib_symbols
 		(symbol "Micromouse_Custom:C_0603_100nF"

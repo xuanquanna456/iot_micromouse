@@ -25,23 +25,23 @@
 
 ## 2. IC chính, Cảm biến, MOSFET, Diode, Còi, Cầu chì & Thạch anh (LCSC — 15 mã)
 
-| STT | Tên linh kiện & Link LCSC | Mã LCSC | Ký hiệu (Refs) | SL mạch | Gợi ý mua | Công dụng / Ghi chú |
-| :-: | :--- | :--- | :--- | :-: | :-: | :--- |
-| 1 | [STM32F405RGT6 (LQFP-64)](https://www.lcsc.com/product-detail/C15742.html) | `C15742` | `U2` | 1 | 2 | Vi điều khiển chính ARM Cortex-M4 168 MHz |
-| 2 | [DRV8833PWPR (HTSSOP-16-EP)](https://www.lcsc.com/product-detail/C50506.html) | `C50506` | `U3` | 1 | 2 | Driver cầu H kép điều khiển 2 động cơ DC |
-| 3 | [TDK InvenSense MPU-6500 (QFN-24 3×3mm)](https://www.lcsc.com/product-detail/C50278.html) | `C50278` | `U4` | 1 | 2 | Cảm biến IMU 6 trục (Gia tốc + Gyro qua SPI) |
-| 4 | [ams OSRAM AS5600-ASOT (SOIC-8)](https://www.lcsc.com/product-detail/C499458.html) | `C499458` | `U5, U6` | 2 | 3 | 2 IC Encoder từ 12-bit (kênh trái/phải qua I2C) |
-| 5 | [ST VL53L0CXV0DH/1 (Optical LGA-12)](https://www.lcsc.com/product-detail/C91199.html) | `C91199` | `U7` | 1 | 2 | Cảm biến laser ToF đo khoảng cách phía trước |
-| 6 | [Diodes AP2112K-3.3TRG1 (SOT-23-5)](https://www.lcsc.com/product-detail/C51118.html) | `C51118` | `U1` | 1 | 2 | IC nguồn LDO 3.3V / 600 mA (`VBAT_SYS → +3V3`) |
-| 7 | [Everlight IR26-51C/L110/TR8 (940nm Side-Looking)](https://www.lcsc.com/product-detail/C55975.html) | `C55975` | `D2, D3, D4, D5` | 4 | 6–8 | 4 LED phát hồng ngoại 940 nm góc 20° (`1=A`, `2=K` chấm xanh) |
-| 8 | [Everlight PT26-51B/TR8 (940nm Side-Looking)](https://www.lcsc.com/product-detail/C55976.html) | `C55976` | `Q8, Q9, Q10, Q11` | 4 | 6–8 | 4 Phototransistor thu IR đồng bộ (`1=E`, `2=C` chấm xanh) |
-| 9 | [AOS AO3401A (P-MOSFET SOT-23)](https://www.lcsc.com/product-detail/C15127.html) | `C15127` | `Q1, Q2` | 2 | 5 | `Q1` chống ngược cực pin, `Q2` đóng cắt nguồn mềm theo `SW1` |
-| 10 | [Diodes DMN3065LW-7 (N-MOSFET SOT-323/SC-70)](https://www.lcsc.com/product-detail/C150506.html) | `C150506` | `Q3, Q4, Q5, Q6, Q7` | 5 | 10 | `Q3, Q4, Q5, Q6` kích xung 4 LED IR; `Q7` kích còi `BZ1` |
-| 11 | [Guangdong Hottech 1N5819WS (Schottky SOD-323)](https://www.lcsc.com/product-detail/C191023.html) | `C191023` | `D9` | 1 | 5 | Diode dập xung ngược (flyback) bảo vệ cho còi `BZ1` |
-| 12 | [Jiangsu Huaneng MLT-8530 (Buzzer SMD 8.5×8.5mm)](https://www.lcsc.com/product-detail/C94599.html) | `C94599` | `BZ1` | 1 | 2 | Còi thụ động SMD 8.5×8.5 mm (khớp đúng footprint `CMT-8504`) |
-| 13 | [Littelfuse 0466004.NRHF (Cầu chì SMD 4A 1206 Fast-Acting)](https://www.lcsc.com/product-detail/C187596.html) | `C187596` | `F1` | 1 | 5 | Bảo vệ quá dòng tổng ngay sau giắc pin `J1` |
-| 14 | [muRata BLM18PG121SN1D (Ferrite Bead 0603 120Ω@100MHz)](https://www.lcsc.com/product-detail/C14709.html) | `C14709` | `FB1` | 1 | 5 | Lọc nhiễu cao tần cho nguồn analog `+3V3_A` (`VDDA` STM32) |
-| 15 | [YXC X322516MLB4SI (Thạch anh 16 MHz 3225 4-Pin, CL=9pF)](https://www.lcsc.com/product-detail/C13738.html) | `C13738` | `Y2` | 1 | 3 | Thạch anh ngoại HSE cho STM32 (dùng cùng tụ tải `C18, C19 = 10 pF`) |
+| STT | Tên linh kiện & Link LCSC                                                                                     | Mã LCSC   | Ký hiệu (Refs)       | SL mạch | Gợi ý mua | Công dụng / Ghi chú                                                 |
+| :-: | :------------------------------------------------------------------------------------------------------------ | :-------- | :------------------- | :-----: | :-------: | :------------------------------------------------------------------ |
+|  1  | [STM32F405RGT6 (LQFP-64)](https://www.lcsc.com/product-detail/C15742.html)                                    | `C15742`  | `U2`                 |    1    |     2     | Vi điều khiển chính ARM Cortex-M4 168 MHz                           |
+|  2  | [DRV8833PWPR (HTSSOP-16-EP)](https://www.lcsc.com/product-detail/C50506.html)                                 | `C50506`  | `U3`                 |    1    |     2     | Driver cầu H kép điều khiển 2 động cơ DC                            |
+|  3  | [TDK InvenSense MPU-6500 (QFN-24 3×3mm)](https://www.lcsc.com/product-detail/C50278.html)                     | `C50278`  | `U4`                 |    1    |     2     | Cảm biến IMU 6 trục (Gia tốc + Gyro qua SPI)                        |
+|  4  | [ams OSRAM AS5600-ASOT (SOIC-8)](https://www.lcsc.com/product-detail/C499458.html)                            | `C499458` | `U5, U6`             |    2    |     3     | 2 IC Encoder từ 12-bit (kênh trái/phải qua I2C)                     |
+|  5  | [ST VL53L0CXV0DH/1 (Optical LGA-12)](https://www.lcsc.com/product-detail/C91199.html)                         | `C91199`  | `U7`                 |    1    |     2     | Cảm biến laser ToF đo khoảng cách phía trước                        |
+|  6  | [Diodes AP2112K-3.3TRG1 (SOT-23-5)](https://www.lcsc.com/product-detail/C51118.html)                          | `C51118`  | `U1`                 |    1    |     2     | IC nguồn LDO 3.3V / 600 mA (`VBAT_SYS → +3V3`)                      |
+|  7  | [Everlight IR26-51C/L110/TR8 (940nm Side-Looking)](https://www.lcsc.com/product-detail/C55975.html)           | `C55975`  | `D2, D3, D4, D5`     |    4    |    6–8    | 4 LED phát hồng ngoại 940 nm góc 20° (`1=A`, `2=K` chấm xanh)       |
+|  8  | [Everlight PT26-51B/TR8 (940nm Side-Looking)](https://www.lcsc.com/product-detail/C55976.html)                | `C55976`  | `Q8, Q9, Q10, Q11`   |    4    |    6–8    | 4 Phototransistor thu IR đồng bộ (`1=E`, `2=C` chấm xanh)           |
+|  9  | [AOS AO3401A (P-MOSFET SOT-23)](https://www.lcsc.com/product-detail/C15127.html)                              | `C15127`  | `Q1, Q2`             |    2    |     5     | `Q1` chống ngược cực pin, `Q2` đóng cắt nguồn mềm theo `SW1`        |
+| 10  | [Diodes DMN3065LW-7 (N-MOSFET SOT-323/SC-70)](https://www.lcsc.com/product-detail/C150506.html)               | `C150506` | `Q3, Q4, Q5, Q6, Q7` |    5    |    10     | `Q3, Q4, Q5, Q6` kích xung 4 LED IR; `Q7` kích còi `BZ1`            |
+| 11  | [Guangdong Hottech 1N5819WS (Schottky SOD-323)](https://www.lcsc.com/product-detail/C191023.html)             | `C191023` | `D9`                 |    1    |     5     | Diode dập xung ngược (flyback) bảo vệ cho còi `BZ1`                 |
+| 12  | [Jiangsu Huaneng MLT-8530 (Buzzer SMD 8.5×8.5mm)](https://www.lcsc.com/product-detail/C94599.html)            | `C94599`  | `BZ1`                |    1    |     2     | Còi thụ động SMD 8.5×8.5 mm (khớp đúng footprint `CMT-8504`)        |
+| 13  | [Littelfuse 0466004.NRHF (Cầu chì SMD 4A 1206 Fast-Acting)](https://www.lcsc.com/product-detail/C187596.html) | `C187596` | `F1`                 |    1    |     5     | Bảo vệ quá dòng tổng ngay sau giắc pin `J1`                         |
+| 14  | [muRata BLM18PG121SN1D (Ferrite Bead 0603 120Ω@100MHz)](https://www.lcsc.com/product-detail/C14709.html)      | `C14709`  | `FB1`                |    1    |     5     | Lọc nhiễu cao tần cho nguồn analog `+3V3_A` (`VDDA` STM32)          |
+| 15  | [YXC X322516MLB4SI (Thạch anh 16 MHz 3225 4-Pin, CL=9pF)](https://www.lcsc.com/product-detail/C13738.html)    | `C13738`  | `Y2`                 |    1    |     3     | Thạch anh ngoại HSE cho STM32 (dùng cùng tụ tải `C18, C19 = 10 pF`) |
 
 ---
 
@@ -65,15 +65,15 @@
 
 ## 4. Điện trở SMD (LCSC — 7 mã, tổng `40` con trên mạch)
 
-| STT | Tên linh kiện & Link LCSC | Mã LCSC | Ký hiệu (Refs) | SL mạch | Gợi ý mua | Công dụng / Ghi chú |
-| :-: | :--- | :--- | :--- | :-: | :-: | :--- |
-| 27.1 | [Milliohm HoLRT1206-1W-200mR-1% (0.20 Ω 1W ±1% 1206)](https://www.lcsc.com/product-detail/C5127778.html) | `C5127778` | `R9, R10` | 2 | 5 | Điện trở shunt giới hạn dòng cho `DRV8833` (`AISEN, BISEN`) |
-| 27.2 | [UNI-ROYAL 0603WAF1002T5E (10 kΩ ±1% 0603)](https://www.lcsc.com/product-detail/C25804.html) | `C25804` | `R3, R4, R5, R6, R7, R8, R11, R15, R19, R23, R27, R35, R37, R38` | 14 | 50 | Kéo xuống Gate MOSFET, `BOOT0`, nút nhấn, phân áp/pull-up |
-| 27.3 | [UNI-ROYAL 0603WAF4701T5E (4.7 kΩ ±1% 0603)](https://www.lcsc.com/product-detail/C23162.html) | `C23162` | `R14, R17, R21, R25, R28, R29, R30, R31, R39, R40` | 10 | 50 | 4 trở tải mắt thu IR + 6 trở kéo lên I2C (`AS5600` ×2, `VL53L0X`) |
-| 27.4 | [UNI-ROYAL 0603WAF1000T5E (100 Ω ±1% 0603)](https://www.lcsc.com/product-detail/C22775.html) | `C22775` | `R12, R16, R20, R24, R36` | 5 | 20 | Trở hạn dòng chân Gate cho 5 N-MOSFET `Q3, Q4, Q5, Q6, Q7` |
-| 27.5 | [UNI-ROYAL 0603WAF470JT5E (47 Ω ±1% 0603)](https://www.lcsc.com/product-detail/C23182.html) | `C23182` | `R13, R18, R22, R26` | 4 | 20 | Trở hạn dòng xung phát cho 4 LED IR `D2, D3, D4, D5` |
-| 27.6 | [UNI-ROYAL 0603WAF4700T5E (470 Ω ±1% 0603)](https://www.lcsc.com/product-detail/C23179.html) | `C23179` | `R2, R32, R33, R34` | 4 | 20 | Trở hạn dòng cho 4 LED báo hiệu `D1, D6, D7, D8` |
-| 27.7 | [UNI-ROYAL 0603WAF1003T5E (100 kΩ ±1% 0603)](https://www.lcsc.com/product-detail/C25803.html) | `C25803` | `R1` | 1 | 20 | Trở kéo lên `/PWR_GATE` cho mạch công tắc mềm `Q1, Q2` |
+| STT  | Tên linh kiện & Link LCSC                                                                                                    | Mã LCSC    | Ký hiệu (Refs)                                                   | SL mạch | Gợi ý mua | Công dụng / Ghi chú                                               |
+| :--: | :--------------------------------------------------------------------------------------------------------------------------- | :--------- | :--------------------------------------------------------------- | :-----: | :-------: | :---------------------------------------------------------------- |
+| 27.1 | [Milliohm HoLRT1206-1W-200mR-1% (0.20 Ω 1W ±1% 1206)](https://www.lcsc.com/product-detail/C5127778.html)                     | `C5127778` | `R9, R10`                                                        |    2    |     5     | Điện trở shunt giới hạn dòng cho `DRV8833` (`AISEN, BISEN`)       |
+| 27.2 | [UNI-ROYAL 0603WAF1002T5E (10 kΩ ±1% 0603)](https://www.lcsc.com/product-detail/C25804.html)                                 | `C25804`   | `R3, R4, R5, R6, R7, R8, R11, R15, R19, R23, R27, R35, R37, R38` |   14    |    50     | Kéo xuống Gate MOSFET, `BOOT0`, nút nhấn, phân áp/pull-up         |
+| 27.3 | [UNI-ROYAL 0603WAF2201T5E(2.2kΩ ±1% 0603)](https://www.lcsc.com/product-detail/C4190.html?s_z=n_q_C4190&globalKeyword=C4190) | `C4190`    | `R14, R17, R21, R25, R28, R29, R30, R31, R39, R40`               |   10    |    50     | 4 trở tải mắt thu IR + 6 trở kéo lên I2C (`AS5600` ×2, `VL53L0X`) |
+| 27.4 | [UNI-ROYAL 0603WAF1000T5E (100 Ω ±1% 0603)](https://www.lcsc.com/product-detail/C22775.html)                                 | `C22775`   | `R12, R16, R20, R24, R36`                                        |    5    |    20     | Trở hạn dòng chân Gate cho 5 N-MOSFET `Q3, Q4, Q5, Q6, Q7`        |
+| 27.5 | [UNI-ROYAL 0603WAF470JT5E (47 Ω ±1% 0603)](https://www.lcsc.com/product-detail/C23182.html)                                  | `C23182`   | `R13, R18, R22, R26`                                             |    4    |    20     | Trở hạn dòng xung phát cho 4 LED IR `D2, D3, D4, D5`              |
+| 27.6 | [UNI-ROYAL 0603WAF4700T5E (470 Ω ±1% 0603)](https://www.lcsc.com/product-detail/C23179.html)                                 | `C23179`   | `R2, R32, R33, R34`                                              |    4    |    20     | Trở hạn dòng cho 4 LED báo hiệu `D1, D6, D7, D8`                  |
+| 27.7 | [UNI-ROYAL 0603WAF1003T5E (100 kΩ ±1% 0603)](https://www.lcsc.com/product-detail/C25803.html)                                | `C25803`   | `R1`                                                             |    1    |    20     | Trở kéo lên `/PWR_GATE` cho mạch công tắc mềm `Q1, Q2`            |
 
 ---
 

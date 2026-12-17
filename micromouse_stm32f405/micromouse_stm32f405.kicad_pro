@@ -762,13 +762,25 @@
         "uuid": "c8f2b410-405f-4a2b-9c3d-1e5a6b7c8d90"
       }
     ],
-    "used_designators": "#FLG1-6,#PWR1-88,BZ1-2,C1-37,D1-10,FB1-3,J1-9,Q1-10,Q12,R1-41,SW1-6,U1-8,Y1-2",
+    "used_designators": "#FLG1-12,#PWR1-89,BZ1-2,C1-46,D1-10,FB1-3,J1-16,Q1-10,Q12,R1-41,SW1-6,U1-11,Y1-2",
     "variants": []
   },
   "sheets": [
     [
       "c8f2b410-405f-4a2b-9c3d-1e5a6b7c8d90",
       "micromouse_stm32f405"
+    ],
+    [
+      "df013afc-a5c9-4c10-a4fb-1692f0899fa8",
+      "AS5600_Left"
+    ],
+    [
+      "da3fd800-63e4-43d1-ac6c-6096ee9c2424",
+      "AS5600_Right"
+    ],
+    [
+      "77606c78-8bf7-4441-9898-5a06f4672a19",
+      "VL53L0X"
     ]
   ],
   "text_variables": {},

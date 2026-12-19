@@ -1,12 +1,13 @@
 # Tổng hợp linh kiện Micromouse STM32F405 (Half-Size — Best Project 2026)
 
-> **Nguồn đối chiếu:** Đồng bộ 100% với `micromouse_stm32f405.kicad_sch` (`119` ký hiệu linh kiện trên mạch = `38` mã LCSC có trong schematic + `J8` đế cắm `C2832269` + `J4, J5` pad hàn động cơ + phụ kiện nắp jumper `C100114` ⇒ tổng **`40` mã LCSC** + **`3` linh kiện mua ngoài Shopee/Lazada**).
+> **Nguồn đối chiếu:** Đồng bộ 100% với `micromouse_stm32f405.kicad_sch` (`117` ký hiệu linh kiện trên mạch = `37` mã LCSC có trong schematic + `J8` đế cắm `C2832269` + `J4, J5` pad hàn động cơ + phụ kiện nắp jumper `C100114` ⇒ tổng **`39` mã LCSC** + **`3` linh kiện mua ngoài Shopee/Lazada**).
 
 ## Các điểm đã sửa & bổ sung so với bản nháp cũ
 1. **Sửa sai mã còi (`BZ1`):** Đổi từ `SMT-0440-T-HT-R` (`C3812211`, gói `4×4 mm` không vừa footprint) sang đúng **`MLT-8530` (`C94599`, gói `8.5×8.5 mm`)** khớp schematic và footprint `CMT-8504`.
 2. **Sửa khái niệm tụ & tránh mua trùng:** Schematic **không có tụ hóa (Electrolytic)** — toàn bộ `36` tụ đều là **tụ gốm MLCC SMD**. Tách `2` tụ bulk `47 µF 1206` (`C2, C3`, `C96123`) ra khỏi mục LDO sang bảng Tụ gốm để không đặt nhầm 2 lần.
 3. **Bổ sung đầy đủ linh kiện bị thiếu:** Thêm `2` LED màu `D7` Đỏ (`C2286`) & `D8` Vàng (`C72038`), `6` mã điện trở SMD (`10 kΩ`, `4.7 kΩ`, `100 Ω`, `47 Ω`, `470 Ω`, `100 kΩ`), và `6` mã tụ gốm MLCC (`100 nF`, `1 µF`, `10 µF`, `2.2 µF`, `10 pF`, `10 nF`).
-4. **Chuẩn hóa số lượng theo schematic:** `D1, D6 = 2` LED xanh (`C2986030`), `J2, J6 = 2` header `1×2` (`C492401`, bổ sung `J6` ngắt nguồn Bluetooth `HC-05` khi thi), `SW2, SW3, SW4 = 3` nút nhấn (`C318884`), `Q1, Q2 = 2` MOSFET (`C15127`), `Q3, Q4, Q5, Q6, Q7 = 5` MOSFET (`C150506`), `U5, U6 = 2` encoder (`C499458`), `D2, D3, D4, D5 = 4` LED phát IR (`C55975`), `Q8, Q9, Q10, Q11 = 4` mắt thu IR (`C55976`).
+4. **Chuẩn hóa số lượng theo schematic:** `D1, D6 = 2` LED xanh (`C2986030`), `J2, J6 = 2` header `1×2` (`C492401`, bổ sung `J6` ngắt nguồn Bluetooth `HC-05` khi thi), `SW3, SW4 = 2` nút nhấn (`C318884`), `Q1, Q2 = 2` MOSFET (`C15127`), `Q3, Q4, Q5, Q6, Q7 = 5` MOSFET (`C150506`), `U5, U6 = 2` encoder (`C499458`), `D2, D3, D4, D5 = 4` LED phát IR (`C55975`), `Q8, Q9, Q10, Q11 = 4` mắt thu IR (`C55976`).
+5. **Rút gọn công tắc để tối ưu diện tích PCB (`50 × 54 mm`):** Đã bỏ nút Reset cứng `SW2` (dùng `SW1` tắt/bật nguồn hoặc `/NRST` qua `J3` ST-Link; vẫn giữ nguyên `R5 = 10 kΩ` và `C20 = 100 nF`) và DIP Switch 2-bit `SW5` (`DSHP02TS-S`, `C319052`), giữ lại `SW1` (nguồn), `SW3` (`START`), `SW4` (`MODE`).
 
 ---
 
@@ -45,7 +46,7 @@
 
 ---
 
-## 3. LED báo hiệu, Nút nhấn, Công tắc & Đầu nối / Header (LCSC — 11 mã)
+## 3. LED báo hiệu, Nút nhấn, Công tắc & Đầu nối / Header (LCSC — 10 mã)
 
 | STT | Tên linh kiện & Link LCSC | Mã LCSC | Ký hiệu (Refs) | SL mạch | Gợi ý mua | Công dụng / Ghi chú |
 | :-: | :--- | :--- | :--- | :-: | :-: | :--- |
@@ -53,13 +54,12 @@
 | 17 | [Hubei KENTO KT-0603R (LED Đỏ 0603)](https://www.lcsc.com/product-detail/C2286.html) | `C2286` | `D7` | 1 | 10 | **Bổ sung mới:** LED trạng thái 2 (`/LED_STAT2`) |
 | 18 | [EVERLIGHT 19-213/Y2C-CQ2R2L/3T(CY) (LED Vàng 0603)](https://www.lcsc.com/product-detail/C72038.html) | `C72038` | `D8` | 1 | 10 | **Bổ sung mới:** LED báo lỗi (`/LED_ERR`) |
 | 19 | [SHOU HAN MSK12C02 (Công tắc gạt nguồn SPDT SMD)](https://www.lcsc.com/product-detail/C431540.html) | `C431540` | `SW1` | 1 | 3 | Công tắc bật/tắt nguồn robot |
-| 20 | [XKB Connection TS-1187A-B-A-B (Nút nhấn SMD)](https://www.lcsc.com/product-detail/C318884.html) | `C318884` | `SW2, SW3, SW4` | 3 | 6 | `SW2` (Reset MCU), `SW3` (START), `SW4` (MODE) |
-| 21 | [XKB Connection DSHP02TS-S (DIP Switch 2-bit SMD)](https://www.lcsc.com/product-detail/C319052.html) | `C319052` | `SW5` | 1 | 2 | Chọn 4 chế độ nhị phân `00 / 01 / 10 / 11` |
-| 22 | [JST B2B-PH-K-S(LF)(SN) (Giắc pin PH 2.0mm 1×2 Đứng)](https://www.lcsc.com/product-detail/C131337.html) | `C131337` | `J1` | 1 | 3 | Giắc cắm nguồn pin LiPo 1S trên PCB |
-| 23 | [XFCN PZ254V-11-02P (Header đực 1×2 2.54mm)](https://www.lcsc.com/product-detail/C492401.html) | `C492401` | `J2, J6` | 2 | 5 | `J2` (`BOOT0` cứu chip) + `J6` (ngắt nguồn `HC-05` đúng luật thi 2026) |
-| 24 | [XFCN PZ254V-11-05P (Header đực 1×5 2.54mm)](https://www.lcsc.com/product-detail/C492404.html) | `C492404` | `J3` | 1 | 3 | Cổng nạp/debug `ST-LINK V2` (`3V3, SWDIO, SWCLK, GND, NRST`) |
-| 25 | [XFCN PM254V-11-06-H85 (Đế cắm cái 1×6 2.54mm)](https://www.lcsc.com/product-detail/C2832269.html) | `C2832269` | `J8` | 1 | 3 | Đế cái tháo lắp nhanh module Bluetooth `HC-05` |
-| 26 | [BOOMELE 2.54 (Nắp chụp Jumper 2.54mm)](https://www.lcsc.com/product-detail/C100114.html) | `C100114` | Đi kèm `J2, J6` *(phụ kiện)* | 2 | 5–10 | 1 nắp cho `J6` (cấp nguồn `HC-05` lúc debug, rút khi thi) + 1 nắp cho `J2` (cứu chip `BOOT0`) |
+| 20 | [XKB Connection TS-1187A-B-A-B (Nút nhấn SMD)](https://www.lcsc.com/product-detail/C318884.html) | `C318884` | `SW3, SW4` | 2 | 5 | `SW3` (START), `SW4` (MODE) *(đã bỏ `SW2` Reset)* |
+| 21 | [JST B2B-PH-K-S(LF)(SN) (Giắc pin PH 2.0mm 1×2 Đứng)](https://www.lcsc.com/product-detail/C131337.html) | `C131337` | `J1` | 1 | 3 | Giắc cắm nguồn pin LiPo 1S trên PCB |
+| 22 | [XFCN PZ254V-11-02P (Header đực 1×2 2.54mm)](https://www.lcsc.com/product-detail/C492401.html) | `C492401` | `J2, J6` | 2 | 5 | `J2` (`BOOT0` cứu chip) + `J6` (ngắt nguồn `HC-05` đúng luật thi 2026) |
+| 23 | [XFCN PZ254V-11-05P (Header đực 1×5 2.54mm)](https://www.lcsc.com/product-detail/C492404.html) | `C492404` | `J3` | 1 | 3 | Cổng nạp/debug `ST-LINK V2` (`3V3, SWDIO, SWCLK, GND, NRST`) |
+| 24 | [XFCN PM254V-11-06-H85 (Đế cắm cái 1×6 2.54mm)](https://www.lcsc.com/product-detail/C2832269.html) | `C2832269` | `J8` | 1 | 3 | Đế cái tháo lắp nhanh module Bluetooth `HC-05` |
+| 25 | [BOOMELE 2.54 (Nắp chụp Jumper 2.54mm)](https://www.lcsc.com/product-detail/C100114.html) | `C100114` | Đi kèm `J2, J6` *(phụ kiện)* | 2 | 5–10 | 1 nắp cho `J6` (cấp nguồn `HC-05` lúc debug, rút khi thi) + 1 nắp cho `J2` (cứu chip `BOOT0`) |
 
 ---
 
@@ -67,13 +67,13 @@
 
 | STT  | Tên linh kiện & Link LCSC                                                                                                    | Mã LCSC    | Ký hiệu (Refs)                                                   | SL mạch | Gợi ý mua | Công dụng / Ghi chú                                               |
 | :--: | :--------------------------------------------------------------------------------------------------------------------------- | :--------- | :--------------------------------------------------------------- | :-----: | :-------: | :---------------------------------------------------------------- |
-| 27.1 | [Milliohm HoLRT1206-1W-200mR-1% (0.20 Ω 1W ±1% 1206)](https://www.lcsc.com/product-detail/C5127778.html)                     | `C5127778` | `R9, R10`                                                        |    2    |     5     | Điện trở shunt giới hạn dòng cho `DRV8833` (`AISEN, BISEN`)       |
-| 27.2 | [UNI-ROYAL 0603WAF1002T5E (10 kΩ ±1% 0603)](https://www.lcsc.com/product-detail/C25804.html)                                 | `C25804`   | `R3, R4, R5, R6, R7, R8, R11, R15, R19, R23, R27, R35, R37, R38` |   14    |    50     | Kéo xuống Gate MOSFET, `BOOT0`, nút nhấn, phân áp/pull-up         |
-| 27.3 | [UNI-ROYAL 0603WAF2201T5E(2.2kΩ ±1% 0603)](https://www.lcsc.com/product-detail/C4190.html?s_z=n_q_C4190&globalKeyword=C4190) | `C4190`    | `R14, R17, R21, R25, R28, R29, R30, R31, R39, R40`               |   10    |    50     | 4 trở tải mắt thu IR + 6 trở kéo lên I2C (`AS5600` ×2, `VL53L0X`) |
-| 27.4 | [UNI-ROYAL 0603WAF1000T5E (100 Ω ±1% 0603)](https://www.lcsc.com/product-detail/C22775.html)                                 | `C22775`   | `R12, R16, R20, R24, R36`                                        |    5    |    20     | Trở hạn dòng chân Gate cho 5 N-MOSFET `Q3, Q4, Q5, Q6, Q7`        |
-| 27.5 | [UNI-ROYAL 0603WAF470JT5E (47 Ω ±1% 0603)](https://www.lcsc.com/product-detail/C23182.html)                                  | `C23182`   | `R13, R18, R22, R26`                                             |    4    |    20     | Trở hạn dòng xung phát cho 4 LED IR `D2, D3, D4, D5`              |
-| 27.6 | [UNI-ROYAL 0603WAF4700T5E (470 Ω ±1% 0603)](https://www.lcsc.com/product-detail/C23179.html)                                 | `C23179`   | `R2, R32, R33, R34`                                              |    4    |    20     | Trở hạn dòng cho 4 LED báo hiệu `D1, D6, D7, D8`                  |
-| 27.7 | [UNI-ROYAL 0603WAF1003T5E (100 kΩ ±1% 0603)](https://www.lcsc.com/product-detail/C25803.html)                                | `C25803`   | `R1`                                                             |    1    |    20     | Trở kéo lên `/PWR_GATE` cho mạch công tắc mềm `Q1, Q2`            |
+| 26.1 | [Milliohm HoLRT1206-1W-200mR-1% (0.20 Ω 1W ±1% 1206)](https://www.lcsc.com/product-detail/C5127778.html)                     | `C5127778` | `R9, R10`                                                        |    2    |     5     | Điện trở shunt giới hạn dòng cho `DRV8833` (`AISEN, BISEN`)       |
+| 26.2 | [UNI-ROYAL 0603WAF1002T5E (10 kΩ ±1% 0603)](https://www.lcsc.com/product-detail/C25804.html)                                 | `C25804`   | `R3, R4, R5, R6, R7, R8, R11, R15, R19, R23, R27, R35, R37, R38` |   14    |    50     | Kéo xuống Gate MOSFET, `BOOT0`, nút nhấn, phân áp/pull-up         |
+| 26.3 | [UNI-ROYAL 0603WAF2201T5E(2.2kΩ ±1% 0603)](https://www.lcsc.com/product-detail/C4190.html?s_z=n_q_C4190&globalKeyword=C4190) | `C4190`    | `R14, R17, R21, R25, R28, R29, R30, R31, R39, R40`               |   10    |    50     | 4 trở tải mắt thu IR + 6 trở kéo lên I2C (`AS5600` ×2, `VL53L0X`) |
+| 26.4 | [UNI-ROYAL 0603WAF1000T5E (100 Ω ±1% 0603)](https://www.lcsc.com/product-detail/C22775.html)                                 | `C22775`   | `R12, R16, R20, R24, R36`                                        |    5    |    20     | Trở hạn dòng chân Gate cho 5 N-MOSFET `Q3, Q4, Q5, Q6, Q7`        |
+| 26.5 | [UNI-ROYAL 0603WAF470JT5E (47 Ω ±1% 0603)](https://www.lcsc.com/product-detail/C23182.html)                                  | `C23182`   | `R13, R18, R22, R26`                                             |    4    |    20     | Trở hạn dòng xung phát cho 4 LED IR `D2, D3, D4, D5`              |
+| 26.6 | [UNI-ROYAL 0603WAF4700T5E (470 Ω ±1% 0603)](https://www.lcsc.com/product-detail/C23179.html)                                 | `C23179`   | `R2, R32, R33, R34`                                              |    4    |    20     | Trở hạn dòng cho 4 LED báo hiệu `D1, D6, D7, D8`                  |
+| 26.7 | [UNI-ROYAL 0603WAF1003T5E (100 kΩ ±1% 0603)](https://www.lcsc.com/product-detail/C25803.html)                                | `C25803`   | `R1`                                                             |    1    |    20     | Trở kéo lên `/PWR_GATE` cho mạch công tắc mềm `Q1, Q2`            |
 
 ---
 
@@ -83,21 +83,21 @@
 
 | STT | Tên linh kiện & Link LCSC | Mã LCSC | Ký hiệu (Refs) | SL mạch | Gợi ý mua | Công dụng / Ghi chú |
 | :-: | :--- | :--- | :--- | :-: | :-: | :--- |
-| 28.1 | [Samsung CL10B104KB8NNNC (100 nF 50V X7R ±10% 0603)](https://www.lcsc.com/product-detail/C1591.html) | `C1591` | `C1, C6, C7, C8, C9, C10, C11, C12, C14, C20, C21, C26, C27, C28, C30, C32, C33, C34, C36` | 19 | 50 | Tụ decoupling/bypass cho MCU, IMU, AS5600, VL53L0X, DRV8833, Reset |
-| 28.2 | [Samsung CL10A105KB8NNNC (1 µF 50V X5R ±10% 0603)](https://www.lcsc.com/product-detail/C15849.html) | `C15849` | `C15, C24, C25, C29, C31` | 5 | 20 | Lọc nguồn `+3V3_A` (`VDDA`) & lọc nguồn cục bộ cho các cảm biến |
-| 28.3 | [Samsung CL10A106KP8NNNC (10 µF 10V X5R ±10% 0603)](https://www.lcsc.com/product-detail/C19702.html) | `C19702` | `C4, C5, C13, C35` | 4 | 20 | Tụ lọc vào/ra LDO `AP2112K` (`C4, C5`), lọc nguồn MCU (`C13`) & cảm biến (`C35`) |
-| 28.4 | [Samsung CL10A225KO8NNNC (2.2 µF 16V X5R ±10% 0603)](https://www.lcsc.com/product-detail/C23630.html) | `C23630` | `C16, C17, C23` | 3 | 20 | Tụ lõi `VCAP_1, VCAP_2` của STM32 (`C16, C17`) + tụ `VINT` của `DRV8833` (`C23`) |
-| 28.5 | [Samsung CL31A476MPHNNNE (47 µF 10V X5R ±20% 1206)](https://www.lcsc.com/product-detail/C96123.html) | `C96123` | `C2, C3` | 2 | 10 | 2 tụ bulk chống sụt áp trên đường `VBAT_SYS` (cấp động cơ/DRV8833) |
-| 28.6 | [Samsung CL10C100JB8NNNC (10 pF 50V C0G ±5% 0603)](https://www.lcsc.com/product-detail/C1634.html) | `C1634` | `C18, C19` | 2 | 20 | 2 tụ tải cho thạch anh `Y2` (`16 MHz`) |
-| 28.7 | [Samsung CL10B103KB8NNNC (10 nF 50V X7R ±10% 0603)](https://www.lcsc.com/product-detail/C1589.html) | `C1589` | `C22` | 1 | 20 | Tụ bơm điện áp (`VCP`) của `DRV8833` |
+| 27.1 | [Samsung CL10B104KB8NNNC (100 nF 50V X7R ±10% 0603)](https://www.lcsc.com/product-detail/C1591.html) | `C1591` | `C1, C6, C7, C8, C9, C10, C11, C12, C14, C20, C21, C26, C27, C28, C30, C32, C33, C34, C36` | 19 | 50 | Tụ decoupling/bypass cho MCU, IMU, AS5600, VL53L0X, DRV8833, Reset |
+| 27.2 | [Samsung CL10A105KB8NNNC (1 µF 50V X5R ±10% 0603)](https://www.lcsc.com/product-detail/C15849.html) | `C15849` | `C15, C24, C25, C29, C31` | 5 | 20 | Lọc nguồn `+3V3_A` (`VDDA`) & lọc nguồn cục bộ cho các cảm biến |
+| 27.3 | [Samsung CL10A106KP8NNNC (10 µF 10V X5R ±10% 0603)](https://www.lcsc.com/product-detail/C19702.html) | `C19702` | `C4, C5, C13, C35` | 4 | 20 | Tụ lọc vào/ra LDO `AP2112K` (`C4, C5`), lọc nguồn MCU (`C13`) & cảm biến (`C35`) |
+| 27.4 | [Samsung CL10A225KO8NNNC (2.2 µF 16V X5R ±10% 0603)](https://www.lcsc.com/product-detail/C23630.html) | `C23630` | `C16, C17, C23` | 3 | 20 | Tụ lõi `VCAP_1, VCAP_2` của STM32 (`C16, C17`) + tụ `VINT` của `DRV8833` (`C23`) |
+| 27.5 | [Samsung CL31A476MPHNNNE (47 µF 10V X5R ±20% 1206)](https://www.lcsc.com/product-detail/C96123.html) | `C96123` | `C2, C3` | 2 | 10 | 2 tụ bulk chống sụt áp trên đường `VBAT_SYS` (cấp động cơ/DRV8833) |
+| 27.6 | [Samsung CL10C100JB8NNNC (10 pF 50V C0G ±5% 0603)](https://www.lcsc.com/product-detail/C1634.html) | `C1634` | `C18, C19` | 2 | 20 | 2 tụ tải cho thạch anh `Y2` (`16 MHz`) |
+| 27.7 | [Samsung CL10B103KB8NNNC (10 nF 50V X7R ±10% 0603)](https://www.lcsc.com/product-detail/C1589.html) | `C1589` | `C22` | 1 | 20 | Tụ bơm điện áp (`VCP`) của `DRV8833` |
 
 ---
 
 ## 6. Ghi chú vận hành thực tế
 
-- **Cứu chip STM32 khi bị khóa SWD (`J2` + `SW2`):** Cắm nắp jumper vào `J2` (`BOOT0`) → nhấn giữ/bấm `SW2` (`RESET`) → nạp lại/xóa chip → rút nắp jumper `J2`.
+- **Cứu chip STM32 khi bị khóa SWD (`J2` + `SW1`):** Tắt nguồn bằng `SW1` → cắm nắp jumper vào `J2` (`BOOT0`) → bật lại `SW1` (hoặc reset qua chân `/NRST` trên cổng SWD `J3`) → nạp lại/xóa chip → tắt nguồn và rút nắp jumper `J2`.
 - **Ngắt Bluetooth khi vào thi (`J6` / `J8` — Luật Best Project 2026):** Rút nắp jumper `J6` (cắt nguồn `VBAT_SYS` vào `HC-05`) hoặc rút hẳn module `HC-05` khỏi đế `J8` trước khi thi.
 - **Cụm nút điều khiển tại sân (Luật Best Project 2026 cấm nạp lại code sau khi công bố mê cung):**
-  - `SW3`: `START` — bắt đầu chạy.
-  - `SW4`: `MODE` — điều chỉnh / xác nhận chế độ.
-  - `SW5` (DIP 2-bit): chọn `4` chế độ theo hệ nhị phân (`00`: Explore, `01`: Speed Run chậm, `10`: Speed Run nhanh, `11`: Calib / Xóa bản đồ Flash).
+  - `SW4` (`MODE` — `PD2`): bấm chuyển chế độ (hiển thị qua 3 LED `D6, D7, D8` và tiếng bíp còi `BZ1`).
+  - `SW3` (`START` — `PA10`): xác nhận bắt đầu chạy.
+  - Reset nhanh toàn bộ robot bằng công tắc nguồn `SW1`.

@@ -1976,7 +1976,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "7b0d5d3f-bb4e-47f5-a67e-bad4b65dc381")
+			(uuid "7b0d5d3f-bb4e-47f5-a67e-bad4b65dc382")
 		)
 		(instances
 			(project "micromouse_stm32f405"

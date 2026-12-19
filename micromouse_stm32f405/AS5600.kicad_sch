@@ -1830,7 +1830,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "c38d5097-41c4-428c-8489-e7c5cbf4fbaa")
+			(uuid "c38d5097-41c4-428c-8489-e7c5cbf4fbab")
 		)
 		(instances
 			(project "micromouse_stm32f405"

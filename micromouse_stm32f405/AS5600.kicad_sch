@@ -841,6 +841,168 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Micromouse_Custom:R_0603_4k7"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "4.7k"
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.lcsc.com/product-detail/C23162.html"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resistor (LCSC C23162, MPN 0603WAF4701T5E)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" "0603WAF4701T5E"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "LCSC" "C23162"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "R res resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_0603_4k7_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_0603_4k7_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "power:PWR_FLAG"
 			(power global)
 			(pin_numbers
@@ -959,7 +1121,7 @@
 	)
 	(rectangle
 		(start 12.7 12.7)
-		(end 101.6 71.12)
+		(end 124.46 71.12)
 		(stroke
 			(width 0)
 			(type default)
@@ -981,7 +1143,13 @@
 		(uuid "9ad1b79f-0504-47b7-837e-c7d5ad315f41")
 	)
 	(junction
-		(at 54.61 41.91)
+		(at 54.61 26.67)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "25b9ca66-4588-4e4a-83fe-57d1f0f74734")
+	)
+	(junction
+		(at 72.39 41.91)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "3bf3e9c6-69c1-454a-9b73-9c1d4d32d061")
@@ -999,19 +1167,25 @@
 		(uuid "5d44243c-156d-40fb-a3bb-e48fc5fd6bf6")
 	)
 	(junction
+		(at 63.5 26.67)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6e56590b-36f3-42b5-ba49-47c8f92b454b")
+	)
+	(junction
 		(at 43.18 26.67)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "73098deb-e058-47c1-832f-7015d0b3831d")
 	)
 	(junction
-		(at 54.61 26.67)
+		(at 72.39 29.21)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "776656e2-0102-4ee6-92cc-ddd101f0b501")
 	)
 	(junction
-		(at 49.53 52.07)
+		(at 67.31 52.07)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a77f191e-c04e-4b03-b838-71b50f9788d9")
@@ -1023,26 +1197,26 @@
 		(uuid "e3f2f4b8-db9d-4509-a0fe-a8fe473244bc")
 	)
 	(no_connect
-		(at 80.01 54.61)
+		(at 97.79 54.61)
 		(uuid "5fe10cee-9a33-498d-8ba2-5e316c7a810f")
 	)
 	(no_connect
-		(at 54.61 54.61)
+		(at 72.39 54.61)
 		(uuid "86ac0fc8-29fa-40a2-b3ef-19357e7d48f4")
 	)
 	(wire
 		(pts
-			(xy 59.69 29.21) (xy 66.04 29.21)
+			(xy 63.5 26.67) (xy 72.39 26.67)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "0d3e7936-5073-43a3-a107-b0ae9441f2df")
+		(uuid "22aa1142-3870-4b92-98aa-a8b51bbc4c4a")
 	)
 	(wire
 		(pts
-			(xy 49.53 52.07) (xy 49.53 62.23)
+			(xy 67.31 52.07) (xy 67.31 62.23)
 		)
 		(stroke
 			(width 0)
@@ -1052,7 +1226,7 @@
 	)
 	(wire
 		(pts
-			(xy 54.61 26.67) (xy 66.04 26.67)
+			(xy 72.39 29.21) (xy 83.82 29.21)
 		)
 		(stroke
 			(width 0)
@@ -1062,7 +1236,7 @@
 	)
 	(wire
 		(pts
-			(xy 54.61 26.67) (xy 54.61 41.91)
+			(xy 72.39 26.67) (xy 72.39 41.91)
 		)
 		(stroke
 			(width 0)
@@ -1082,7 +1256,27 @@
 	)
 	(wire
 		(pts
-			(xy 49.53 62.23) (xy 67.31 62.23)
+			(xy 69.85 31.75) (xy 83.82 31.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "63c7822f-0e6c-4c8c-9d18-036f82395a0b")
+	)
+	(wire
+		(pts
+			(xy 54.61 38.1) (xy 69.85 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "951d7ea6-fbb1-480e-9b61-f26573f0a20d")
+	)
+	(wire
+		(pts
+			(xy 67.31 62.23) (xy 85.09 62.23)
 		)
 		(stroke
 			(width 0)
@@ -1092,13 +1286,23 @@
 	)
 	(wire
 		(pts
-			(xy 54.61 41.91) (xy 54.61 44.45)
+			(xy 72.39 41.91) (xy 72.39 44.45)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "b4672df3-f713-4f71-94f6-8d12a35d0d7f")
+	)
+	(wire
+		(pts
+			(xy 54.61 34.29) (xy 54.61 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b5ba686e-5516-4141-99cc-4453f4edb64b")
 	)
 	(wire
 		(pts
@@ -1122,23 +1326,23 @@
 	)
 	(wire
 		(pts
-			(xy 59.69 31.75) (xy 66.04 31.75)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c87e18ec-2ff3-4144-80df-4474869328fe")
-	)
-	(wire
-		(pts
-			(xy 59.69 34.29) (xy 66.04 34.29)
+			(xy 77.47 36.83) (xy 83.82 36.83)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "d78bc29f-f5e7-44a9-a424-a7d6ea5f5361")
+	)
+	(wire
+		(pts
+			(xy 54.61 26.67) (xy 63.5 26.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d81090ae-2fc9-4d1e-920b-99f296e97a32")
 	)
 	(wire
 		(pts
@@ -1152,7 +1356,7 @@
 	)
 	(wire
 		(pts
-			(xy 54.61 52.07) (xy 49.53 52.07)
+			(xy 72.39 52.07) (xy 67.31 52.07)
 		)
 		(stroke
 			(width 0)
@@ -1170,8 +1374,28 @@
 		)
 		(uuid "e9d39f65-1ffc-44f4-aa6d-c7a8fa3938d3")
 	)
+	(wire
+		(pts
+			(xy 69.85 38.1) (xy 69.85 31.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ef08e4dc-e3e1-4473-8b82-a0e92b4f4361")
+	)
+	(wire
+		(pts
+			(xy 63.5 34.29) (xy 83.82 34.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f89905e9-024e-422a-9727-1878549a2017")
+	)
 	(label "SDA_s"
-		(at 59.69 31.75 0)
+		(at 77.47 34.29 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1191,7 +1415,7 @@
 		(uuid "62a62ffb-5dcb-4683-8226-d6c32f40f791")
 	)
 	(label "SCL_s"
-		(at 59.69 29.21 0)
+		(at 77.47 31.75 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1201,7 +1425,7 @@
 		(uuid "675f4b11-808c-427a-89f6-a3a54825400d")
 	)
 	(label "SDA_s"
-		(at 80.01 46.99 0)
+		(at 97.79 46.99 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1211,7 +1435,7 @@
 		(uuid "8d3465d4-1fab-484e-9f3e-002d87d790f0")
 	)
 	(label "SCL_s"
-		(at 80.01 44.45 0)
+		(at 97.79 44.45 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1231,7 +1455,7 @@
 		(uuid "b7c59b33-9006-4a0b-b2e6-c2d95a9d545a")
 	)
 	(label "GND_s"
-		(at 67.31 62.23 0)
+		(at 85.09 62.23 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1241,7 +1465,7 @@
 		(uuid "ea119f8f-048e-4421-817e-e0c1bff59fc1")
 	)
 	(label "GND_s"
-		(at 59.69 34.29 0)
+		(at 77.47 36.83 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1252,7 +1476,7 @@
 	)
 	(symbol
 		(lib_id "Micromouse_Custom:AS5600")
-		(at 67.31 49.53 0)
+		(at 85.09 49.53 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1262,7 +1486,7 @@
 		(dnp no)
 		(uuid "0962dcf8-0a9a-45ca-bfb8-c76b18947d11")
 		(property "Reference" "U5"
-			(at 67.056 64.262 0)
+			(at 84.836 64.262 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1272,7 +1496,7 @@
 			)
 		)
 		(property "Value" "AS5600"
-			(at 67.056 66.802 0)
+			(at 84.836 66.802 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1282,7 +1506,7 @@
 			)
 		)
 		(property "Footprint" "Micromouse_Custom:AS5600_SOIC-8_3.9x4.9mm_P1.27mm"
-			(at 67.31 63.5 0)
+			(at 85.09 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1293,7 +1517,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.lcsc.com/product-detail/C499458.html"
-			(at 67.31 49.53 0)
+			(at 85.09 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1304,7 +1528,7 @@
 			)
 		)
 		(property "Description" "ams OSRAM AS5600-ASOT 12-Bit Magnetic Rotary Position Sensor, I2C (0x36), 3.3V/5V, SOIC-8 (LCSC C499458). In 3.3V mode tie VDD5V (1) to VDD3V3 (2)."
-			(at 67.31 49.53 0)
+			(at 85.09 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1315,7 +1539,7 @@
 			)
 		)
 		(property "MPN" "AS5600-ASOT"
-			(at 67.31 49.53 0)
+			(at 85.09 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1326,7 +1550,7 @@
 			)
 		)
 		(property "LCSC" "C499458"
-			(at 67.31 49.53 0)
+			(at 85.09 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1564,8 +1788,116 @@
 		)
 	)
 	(symbol
+		(lib_id "Micromouse_Custom:R_0603_4k7")
+		(at 63.5 30.48 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "4c305b14-4119-4ac9-814f-0a019d9ca8cb")
+		(property "Reference" "R42"
+			(at 66.04 29.2099 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2k2"
+			(at 66.04 31.7499 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 61.722 30.48 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C23162.html"
+			(at 63.5 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor (LCSC C23162, MPN 0603WAF4701T5E)"
+			(at 63.5 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF4701T5E"
+			(at 63.5 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23162"
+			(at 63.5 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "95fe42db-0ce9-4a80-9b51-56653a5a1c93")
+		)
+		(pin "2"
+			(uuid "d528fa0e-7806-48fe-a2e6-296102308840")
+		)
+		(instances
+			(project "micromouse_stm32f405"
+				(path "/c8f2b410-405f-4a2b-9c3d-1e5a6b7c8d90/da3fd800-63e4-43d1-ac6c-6096ee9c2424"
+					(reference "R44")
+					(unit 1)
+				)
+				(path "/c8f2b410-405f-4a2b-9c3d-1e5a6b7c8d90/df013afc-a5c9-4c10-a4fb-1692f0899fa8"
+					(reference "R42")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Micromouse_Custom:Conn_Stand_04")
-		(at 71.12 29.21 0)
+		(at 88.9 31.75 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1576,7 +1908,7 @@
 		(fields_autoplaced yes)
 		(uuid "9028048d-63ff-4842-87eb-89669ed0677c")
 		(property "Reference" "J11"
-			(at 73.66 29.2099 0)
+			(at 91.44 31.7499 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1587,7 +1919,7 @@
 			)
 		)
 		(property "Value" "STAND_SLAVE"
-			(at 73.66 31.7499 0)
+			(at 91.44 34.2899 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1598,7 +1930,7 @@
 			)
 		)
 		(property "Footprint" "Micromouse_Custom:STAND_SLAVE_04"
-			(at 71.12 29.21 0)
+			(at 88.9 31.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1609,7 +1941,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 71.12 29.21 0)
+			(at 88.9 31.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1620,7 +1952,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 71.12 29.21 0)
+			(at 88.9 31.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1764,8 +2096,116 @@
 		)
 	)
 	(symbol
+		(lib_id "Micromouse_Custom:R_0603_4k7")
+		(at 54.61 30.48 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b9f882ab-5f6e-4d94-b3fe-a7e47e617e17")
+		(property "Reference" "R41"
+			(at 57.15 29.2099 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2k2"
+			(at 57.15 31.7499 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 52.832 30.48 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C23162.html"
+			(at 54.61 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor (LCSC C23162, MPN 0603WAF4701T5E)"
+			(at 54.61 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF4701T5E"
+			(at 54.61 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23162"
+			(at 54.61 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5a37ca57-61ff-4a10-86ff-3e517e07e10f")
+		)
+		(pin "2"
+			(uuid "7250056f-4b63-4fce-853e-cdd8e99be7cd")
+		)
+		(instances
+			(project "micromouse_stm32f405"
+				(path "/c8f2b410-405f-4a2b-9c3d-1e5a6b7c8d90/da3fd800-63e4-43d1-ac6c-6096ee9c2424"
+					(reference "R43")
+					(unit 1)
+				)
+				(path "/c8f2b410-405f-4a2b-9c3d-1e5a6b7c8d90/df013afc-a5c9-4c10-a4fb-1692f0899fa8"
+					(reference "R41")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 49.53 52.07 0)
+		(at 67.31 52.07 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1776,7 +2216,7 @@
 		(fields_autoplaced yes)
 		(uuid "cf3e7eec-05dc-40c3-8f61-08f00b9f4b86")
 		(property "Reference" "#FLG08"
-			(at 49.53 50.165 0)
+			(at 67.31 50.165 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1787,7 +2227,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 49.53 46.99 0)
+			(at 67.31 46.99 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1797,7 +2237,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 49.53 52.07 0)
+			(at 67.31 52.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1808,7 +2248,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 49.53 52.07 0)
+			(at 67.31 52.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1819,7 +2259,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 49.53 52.07 0)
+			(at 67.31 52.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

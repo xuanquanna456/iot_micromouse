@@ -8911,7 +8911,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Micromouse_Custom:R_0603_4k7"
+		(symbol "Micromouse_Custom:R_0603_2k2"
 			(pin_numbers
 				(hide yes)
 			)
@@ -8933,7 +8933,7 @@
 					)
 				)
 			)
-			(property "Value" "4.7k"
+			(property "Value" "2k2"
 				(at 0 0 90)
 				(show_name no)
 				(do_not_autoplace no)
@@ -8954,7 +8954,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://www.lcsc.com/product-detail/C23162.html"
+			(property "Datasheet" "https://www.lcsc.com/product-detail/C4190.html"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -8965,7 +8965,7 @@
 					)
 				)
 			)
-			(property "Description" "Resistor (LCSC C23162, MPN 0603WAF4701T5E)"
+			(property "Description" "Resistor (LCSC C4190, MPN 0603WAF2201T5E)"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -8976,7 +8976,7 @@
 					)
 				)
 			)
-			(property "MPN" "0603WAF4701T5E"
+			(property "MPN" "0603WAF2201T5E"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -8987,7 +8987,7 @@
 					)
 				)
 			)
-			(property "LCSC" "C23162"
+			(property "LCSC" "C4190"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -9020,7 +9020,7 @@
 					)
 				)
 			)
-			(symbol "R_0603_4k7_0_1"
+			(symbol "R_0603_2k2_0_1"
 				(rectangle
 					(start -1.016 -2.54)
 					(end 1.016 2.54)
@@ -9033,7 +9033,7 @@
 					)
 				)
 			)
-			(symbol "R_0603_4k7_1_1"
+			(symbol "R_0603_2k2_1_1"
 				(pin passive line
 					(at 0 3.81 270)
 					(length 1.27)
@@ -17787,7 +17787,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Micromouse_Custom:R_0603_4k7")
+		(lib_id "Micromouse_Custom:R_0603_2k2")
 		(at 57.15 271.78 0)
 		(unit 1)
 		(body_style 1)
@@ -17831,7 +17831,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C23162.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C4190.html"
 			(at 57.15 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -17842,7 +17842,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor (LCSC C23162, MPN 0603WAF4701T5E)"
+		(property "Description" "Resistor (LCSC C4190, MPN 0603WAF2201T5E)"
 			(at 57.15 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -17853,7 +17853,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF4701T5E"
+		(property "MPN" "0603WAF2201T5E"
 			(at 57.15 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -17864,7 +17864,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23162"
+		(property "LCSC" "C4190"
 			(at 57.15 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -28414,7 +28414,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Micromouse_Custom:R_0603_4k7")
+		(lib_id "Micromouse_Custom:R_0603_2k2")
 		(at 120.65 271.78 0)
 		(unit 1)
 		(body_style 1)
@@ -28458,7 +28458,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C23162.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C4190.html"
 			(at 120.65 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -28469,7 +28469,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor (LCSC C23162, MPN 0603WAF4701T5E)"
+		(property "Description" "Resistor (LCSC C4190, MPN 0603WAF2201T5E)"
 			(at 120.65 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -28480,7 +28480,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF4701T5E"
+		(property "MPN" "0603WAF2201T5E"
 			(at 120.65 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -28491,7 +28491,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23162"
+		(property "LCSC" "C4190"
 			(at 120.65 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -29022,7 +29022,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Micromouse_Custom:R_0603_4k7")
+		(lib_id "Micromouse_Custom:R_0603_2k2")
 		(at 52.07 199.39 0)
 		(unit 1)
 		(body_style 1)
@@ -29066,7 +29066,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C23162.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C4190.html"
 			(at 52.07 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -29077,7 +29077,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor (LCSC C23162, MPN 0603WAF4701T5E)"
+		(property "Description" "Resistor (LCSC C4190, MPN 0603WAF2201T5E)"
 			(at 52.07 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -29088,7 +29088,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF4701T5E"
+		(property "MPN" "0603WAF2201T5E"
 			(at 52.07 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -29099,7 +29099,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23162"
+		(property "LCSC" "C4190"
 			(at 52.07 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -31297,7 +31297,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Micromouse_Custom:R_0603_4k7")
+		(lib_id "Micromouse_Custom:R_0603_2k2")
 		(at 115.57 199.39 0)
 		(unit 1)
 		(body_style 1)
@@ -31341,7 +31341,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C23162.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C4190.html"
 			(at 115.57 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -31352,7 +31352,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor (LCSC C23162, MPN 0603WAF4701T5E)"
+		(property "Description" "Resistor (LCSC C4190, MPN 0603WAF2201T5E)"
 			(at 115.57 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -31363,7 +31363,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF4701T5E"
+		(property "MPN" "0603WAF2201T5E"
 			(at 115.57 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -31374,7 +31374,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23162"
+		(property "LCSC" "C4190"
 			(at 115.57 199.39 0)
 			(hide yes)
 			(show_name no)

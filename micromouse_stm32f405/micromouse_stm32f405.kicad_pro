@@ -39,9 +39,9 @@
         "other_text_thickness": 0.15,
         "other_text_upright": false,
         "pads": {
-          "drill": 0.2,
-          "height": 0.6,
-          "width": 0.6
+          "drill": 2.1,
+          "height": 2.0,
+          "width": 2.7
         },
         "silk_line_width": 0.12,
         "silk_text_italic": false,
@@ -643,16 +643,24 @@
         "pattern": "*VBAT_SYS*"
       },
       {
-        "netclass": "Default",
+        "netclass": "Motor",
         "pattern": "Net-(J1-Pin_1)"
       },
       {
-        "netclass": "Default",
+        "netclass": "Motor",
         "pattern": "Net-(J4-*"
       },
       {
-        "netclass": "Default",
+        "netclass": "Motor",
         "pattern": "Net-(J5-*"
+      },
+      {
+        "netclass": "Motor",
+        "pattern": "*AISEN*"
+      },
+      {
+        "netclass": "Motor",
+        "pattern": "*BISEN*"
       }
     ]
   },

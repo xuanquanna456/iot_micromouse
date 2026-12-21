@@ -14695,7 +14695,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "HC-08_6Pin"
+		(property "Value" "HC-05_6Pin"
 			(at 175.26 257.8099 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14717,7 +14717,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C2832269.html"
 			(at 166.37 256.54 0)
 			(hide yes)
 			(show_name no)
@@ -14739,7 +14739,7 @@
 				)
 			)
 		)
-		(property "MPN" "HC-08 (6-Pin Header)"
+		(property "MPN" "PM254V-11-06-H85"
 			(at 166.37 256.54 0)
 			(hide yes)
 			(show_name no)
@@ -14750,7 +14750,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C2832269"
 			(at 166.37 256.54 0)
 			(hide yes)
 			(show_name no)
@@ -15923,6 +15923,15 @@
 				)
 			)
 		)
+		(property "MPN" "STM32F405RGT6"
+			(at 233.68 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "31"
 			(uuid "c958d3fc-0326-45d4-8f31-08cad8c87e14")
 		)
@@ -16800,7 +16809,7 @@
 				)
 			)
 		)
-		(property "Value" "LED"
+		(property "Value" "LED_Green"
 			(at 173.6725 36.83 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16821,7 +16830,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C2986030.html"
 			(at 175.26 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -16863,6 +16872,15 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "MPN" "19-217/G7C-AN1P2/6T"
+			(at 175.26 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -17329,6 +17347,15 @@
 				)
 			)
 		)
+		(property "MPN" "1N5819WS"
+			(at 392.43 26.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "9bd6f1db-f4ee-4978-b063-a9d0f56527cb")
 		)
@@ -17727,7 +17754,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C1648.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C1634.html"
 			(at 165.1 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -17738,7 +17765,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor (LCSC C1648, MPN CL10C200JB8NNNC)"
+		(property "Description" "Unpolarized capacitor (LCSC C1634, MPN CL10C100JB8NNNC)"
 			(at 165.1 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -21972,7 +21999,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C9006.pdf"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C13738.html"
 			(at 157.48 146.05 0)
 			(hide yes)
 			(show_name no)
@@ -22025,6 +22052,15 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "MPN" "X322516MLB4SI"
+			(at 157.48 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "3"
@@ -25211,7 +25247,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C1648.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C1634.html"
 			(at 176.53 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -25222,7 +25258,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor (LCSC C1648, MPN CL10C200JB8NNNC)"
+		(property "Description" "Unpolarized capacitor (LCSC C1634, MPN CL10C100JB8NNNC)"
 			(at 176.53 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -27594,7 +27630,7 @@
 				)
 			)
 		)
-		(property "Value" "AO3401A"
+		(property "Value" "DMP2035U-7"
 			(at 80.01 15.24 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27617,7 +27653,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3401A.pdf"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C110499.html"
 			(at 76.2 19.05 0)
 			(hide yes)
 			(show_name no)
@@ -27629,7 +27665,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "-4.0A Id, -30V Vds, P-Channel MOSFET, SOT-23"
+		(property "Description" "-3.6A Id, -20V Vds, 23mOhm Rds(on), P-Channel MOSFET, SOT-23"
 			(at 80.01 24.13 0)
 			(hide yes)
 			(show_name no)
@@ -27640,7 +27676,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C15127"
+		(property "LCSC" "C110499"
 			(at 80.01 24.13 90)
 			(hide yes)
 			(show_name no)
@@ -27649,6 +27685,15 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "MPN" "DMP2035U-7"
+			(at 80.01 24.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "3"
@@ -27743,6 +27788,15 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "MPN" "AP2112K-3.3TRG1"
+			(at 152.4 24.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -28337,7 +28391,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "AO3401A"
+		(property "Value" "DMP2035U-7"
 			(at 72.39 14.986 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28361,7 +28415,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3401A.pdf"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C110499.html"
 			(at 71.12 19.05 0)
 			(hide yes)
 			(show_name no)
@@ -28373,7 +28427,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "-4.0A Id, -30V Vds, P-Channel MOSFET, SOT-23"
+		(property "Description" "-3.6A Id, -20V Vds, 23mOhm Rds(on), P-Channel MOSFET, SOT-23"
 			(at 67.31 24.13 0)
 			(hide yes)
 			(show_name no)
@@ -28384,7 +28438,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C15127"
+		(property "LCSC" "C110499"
 			(at 67.31 24.13 90)
 			(hide yes)
 			(show_name no)
@@ -28393,6 +28447,15 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "MPN" "DMP2035U-7"
+			(at 67.31 24.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "3"
@@ -30514,7 +30577,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C25804.html"
 			(at 135.89 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -30545,6 +30608,15 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "MPN" "0603WAF1002T5E"
+			(at 135.89 36.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "2"
@@ -31445,7 +31517,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C131337.html"
 			(at 21.59 24.13 0)
 			(hide yes)
 			(show_name no)
@@ -31476,6 +31548,15 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "MPN" "B2B-PH-K-S(LF)(SN)"
+			(at 21.59 24.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -31877,6 +31958,15 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "MPN" "0466004.NRHF"
+			(at 30.48 21.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "2"

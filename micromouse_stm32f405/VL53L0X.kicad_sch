@@ -2340,7 +2340,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "STAND_HOST_06"
+		(property "Value" "STAND_SLAVE_06"
 			(at 137.16 38.0999 0)
 			(show_name no)
 			(do_not_autoplace no)

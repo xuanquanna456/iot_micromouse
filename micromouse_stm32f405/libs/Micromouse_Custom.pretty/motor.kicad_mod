@@ -262,14 +262,14 @@
 	)
 	(pad "1" thru_hole circle
 		(at -9.3 -14.45)
-		(size 1.4 1.4)
-		(drill 0.7)
+		(size 1 1)
+		(drill 0.5)
 		(layers "*.Cu" "*.Mask")
 	)
 	(pad "2" thru_hole circle
 		(at -7.75 -14.5)
-		(size 1.4 1.4)
-		(drill 0.7)
+		(size 1 1)
+		(drill 0.5)
 		(layers "*.Cu" "*.Mask")
 	)
 	(embedded_fonts no)
